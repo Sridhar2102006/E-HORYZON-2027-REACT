@@ -1,0 +1,17 @@
+/* Dedicated styles for Pitch For Tomorrow flagship page */
+body.ev-pft.pft-page .pft-hero-art {
+  background: url(/assets/pft-founders-hero.webp) right center/cover no-repeat;
+}
+
+body.ev-pft.pft-page .pft-hero-shade {
+  background:
+    linear-gradient(90deg, #080604f8 0%, #0b0805d4 34%, #0b080518 68%),
+    linear-gradient(0deg, #090807 0%, transparent 26%);
+}
+
+@media (max-width: 640px) {
+  body.ev-pft.pft-page .pft-hero-art {
+    background-size: auto 320px;
+    background-position: 70% top;
+  }
+}

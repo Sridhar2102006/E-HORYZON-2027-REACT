@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#33250b"/>
+      <stop offset="52%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5cc"/>
+      <stop offset="40%" stop-color="#f5d78e"/>
+      <stop offset="75%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#4e3708"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g transform="translate(320 200)" filter="url(#glow)">
+    <line x1="0" y1="-112" x2="0" y2="102" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="106" rx="68" ry="14" fill="url(#gold)"/>
+    <line x1="-108" y1="-64" x2="108" y2="-64" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="0" cy="-64" r="12" fill="#fff4c8"/>
+    <!-- Left Scale Pan -->
+    <path d="M-96 -64 L-126 12 H-66 Z" fill="none" stroke="#f5d78e" stroke-width="2.5"/>
+    <path d="M-132 12 A36 16 0 0 0 -60 12 Z" fill="url(#gold)"/>
+    <!-- Right Scale Pan -->
+    <path d="M96 -64 L66 12 H126 Z" fill="none" stroke="#f5d78e" stroke-width="2.5"/>
+    <path d="M60 12 A36 16 0 0 0 132 12 Z" fill="url(#gold)"/>
+  </g>
+</svg>

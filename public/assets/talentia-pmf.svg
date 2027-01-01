@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#33250b"/>
+      <stop offset="52%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5cc"/>
+      <stop offset="40%" stop-color="#f5d78e"/>
+      <stop offset="75%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#4e3708"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g transform="translate(320 200)" filter="url(#glow)">
+    <circle r="112" fill="#18130a" stroke="url(#gold)" stroke-width="10"/>
+    <circle r="74" fill="#120e08" stroke="url(#gold)" stroke-width="8"/>
+    <circle r="36" fill="url(#gold)"/>
+    <line x1="0" y1="0" x2="96" y2="-96" stroke="#fff4c8" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="104,-104 72,-96 96,-72" fill="#fff4c8"/>
+  </g>
+</svg>

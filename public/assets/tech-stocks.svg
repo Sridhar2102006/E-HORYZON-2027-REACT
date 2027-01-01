@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="42%" r="64%">
+      <stop offset="0%" stop-color="#2f220b"/>
+      <stop offset="52%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c8"/>
+      <stop offset="40%" stop-color="#f5d78e"/>
+      <stop offset="100%" stop-color="#785812"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g stroke="#d4af37" stroke-opacity="0.14" stroke-width="1">
+    <line x1="100" y1="120" x2="540" y2="120"/><line x1="100" y1="200" x2="540" y2="200"/><line x1="100" y1="280" x2="540" y2="280"/>
+  </g>
+  <g transform="translate(320 215)" filter="url(#glow)">
+    <!-- 3D Ascending Bars -->
+    <rect x="-140" y="18" width="38" height="72" rx="6" fill="url(#bar)" opacity="0.72"/>
+    <rect x="-78" y="-12" width="38" height="102" rx="6" fill="url(#bar)" opacity="0.82"/>
+    <rect x="-16" y="-42" width="38" height="132" rx="6" fill="url(#bar)" opacity="0.9"/>
+    <rect x="46" y="-76" width="38" height="166" rx="6" fill="url(#bar)"/>
+    <rect x="108" y="-114" width="38" height="204" rx="6" fill="url(#bar)"/>
+    <!-- Glowing trend arrow -->
+    <path d="M-135 -4 L-60 -44 L4 -30 L125 -132" fill="none" stroke="#fff4c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="132,-138 102,-132 124,-108" fill="#fff4c8"/>
+  </g>
+</svg>

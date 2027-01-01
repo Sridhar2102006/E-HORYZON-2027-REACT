@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#3a362e"/>
+      <stop offset="45%" stop-color="#141310"/>
+      <stop offset="100%" stop-color="#040404"/>
+    </radialGradient>
+    <linearGradient id="cone" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffe08d" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffe08d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#spot)"/>
+  <polygon points="200,45 45,420 355,420" fill="url(#cone)"/>
+  <!-- Vintage cinema camera reels -->
+  <circle cx="164" cy="212" r="46" fill="#0d0c0a" stroke="#e8c366" stroke-width="3"/>
+  <circle cx="164" cy="212" r="14" fill="none" stroke="#e8c366" stroke-width="2"/>
+  <circle cx="242" cy="218" r="38" fill="#0d0c0a" stroke="#e8c366" stroke-width="3"/>
+  <circle cx="242" cy="218" r="11" fill="none" stroke="#e8c366" stroke-width="2"/>
+  <!-- Camera body & lens -->
+  <rect x="138" y="256" width="122" height="72" rx="6" fill="#12100d" stroke="#d9b263" stroke-width="2.5"/>
+  <polygon points="260,274 304,260 304,324 260,310" fill="#1a1610" stroke="#e8c366" stroke-width="2"/>
+  <line x1="200" y1="328" x2="155" y2="425" stroke="#b89448" stroke-width="3.5"/>
+  <line x1="200" y1="328" x2="245" y2="425" stroke="#b89448" stroke-width="3.5"/>
+  <line x1="200" y1="328" x2="200" y2="430" stroke="#b89448" stroke-width="3"/>
+  <rect x="16" y="16" width="368" height="568" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="200" y="54" text-anchor="middle" fill="#f3cb6e" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="4">ABSOLUTE CINEMA TRIBUTE</text>
+  <text x="200" y="484" text-anchor="middle" fill="#d8d2c5" font-family="Arial, sans-serif" font-size="11" letter-spacing="3.5">TRIBUTE VIDEO TRACK</text>
+  <text x="200" y="528" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="1.5">FRAME BY FRAME</text>
+  <text x="200" y="562" text-anchor="middle" fill="#9d9483" font-family="Arial, sans-serif" font-size="10" letter-spacing="2.5">THIRAI TRIVIA · SHOWCASE 2027</text>
+</svg>

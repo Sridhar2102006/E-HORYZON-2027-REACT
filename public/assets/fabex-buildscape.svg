@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <defs>
+    <radialGradient id="bg" cx="65%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#32240c"/>
+      <stop offset="50%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c8"/>
+      <stop offset="35%" stop-color="#f5d78e"/>
+      <stop offset="100%" stop-color="#8b6819"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b58d26"/>
+      <stop offset="100%" stop-color="#281c05"/>
+    </linearGradient>
+    <filter id="archShadow">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+  <rect width="800" height="440" fill="url(#bg)"/>
+  <!-- Architectural grid -->
+  <g stroke="#d4af37" stroke-opacity="0.14" stroke-width="1">
+    <line x1="80" y1="360" x2="740" y2="360"/>
+    <line x1="360" y1="40" x2="360" y2="400"/>
+    <line x1="560" y1="40" x2="560" y2="400"/>
+  </g>
+  <!-- 3D Brutalist Gold Architectural Towers & Cantilever -->
+  <g transform="translate(490 220)" filter="url(#archShadow)">
+    <!-- Tall monolith -->
+    <polygon points="-40,-155 20,-180 20,120 -40,140" fill="url(#front)"/>
+    <polygon points="20,-180 76,-152 76,105 20,120" fill="url(#side)"/>
+    <!-- Cantilevered skybridge -->
+    <polygon points="-145,-55 110,-105 130,-75 -125,-25" fill="url(#front)" stroke="#fff4c8" stroke-opacity="0.6"/>
+    <polygon points="-125,-25 130,-75 130,-48 -125,2" fill="url(#side)"/>
+    <!-- Secondary tower -->
+    <polygon points="75,-50 130,-70 130,120 75,135" fill="url(#front)" opacity="0.9"/>
+    <polygon points="130,-70 172,-48 172,110 130,120" fill="url(#side)"/>
+  </g>
+</svg>

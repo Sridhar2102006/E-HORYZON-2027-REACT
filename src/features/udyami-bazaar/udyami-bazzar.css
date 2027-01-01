@@ -1,0 +1,194 @@
+/* Dedicated styles for Udyami Bazzar marketplace page */
+.cat-hero-bg.bg-bazaar {
+  background-image: url(/assets/shops-art.jpg);
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0.46;
+}
+
+.ub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ub-actions .cat-btn-primary {
+  flex: 0 0 auto;
+  padding: 13px 26px;
+  font-size: 14px;
+}
+
+.ub-actions .cat-btn-secondary {
+  padding: 13px 22px;
+  font-size: 14px;
+}
+
+/* Rich visual bazaar showcase banner */
+.ub-showcase {
+  position: relative;
+  min-height: 290px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #d5ab5a4d;
+  margin-bottom: clamp(34px, 5vw, 52px);
+  background: #0c0906 url(/assets/shops-art.jpg) center/cover no-repeat;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 228, 168, 0.16);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(22px, 3.5vw, 36px);
+}
+
+.ub-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(240, 186, 62, 0.18), transparent 55%),
+    linear-gradient(180deg, rgba(8, 6, 4, 0.12) 0%, rgba(8, 6, 4, 0.52) 55%, rgba(8, 6, 4, 0.94) 100%);
+}
+
+.ub-showcase-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ub-showcase-copy strong {
+  display: block;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff7e8;
+  margin-bottom: 4px;
+}
+
+.ub-showcase-copy span {
+  font-size: 13.5px;
+  color: #d6c8ad;
+}
+
+.ub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ub-tags span {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6d47d;
+  border: 1px solid rgba(235, 192, 102, 0.42);
+  background: rgba(14, 10, 6, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Richer festive glow & bokeh on zone card visuals */
+.ub-zone-visual {
+  background:
+    radial-gradient(circle at 22% 26%, rgba(255, 214, 112, 0.18), transparent 28%),
+    radial-gradient(circle at 78% 72%, rgba(217, 150, 44, 0.16), transparent 34%),
+    radial-gradient(ellipse at 50% 56%, rgba(120, 83, 27, 0.34) 0%, #16110a 58%, #090704 100%);
+}
+
+/* Architectural 3-step stall hosting band */
+.ub-guide {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: clamp(24px, 3.8vw, 38px);
+  border-radius: 18px;
+  border: 1px solid #d5ab5a44;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(167, 100, 16, 0.18), transparent 55%),
+    linear-gradient(145deg, #14100a 0%, #0b0906 100%);
+}
+
+.ub-guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.ub-guide-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff6e5;
+}
+
+.ub-guide-head h2 em {
+  font-style: normal;
+  color: #e8c166;
+}
+
+.ub-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ub-step {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 20px;
+  border-radius: 14px;
+  border: 1px solid #d7b26938;
+  background: linear-gradient(160deg, rgba(28, 21, 12, 0.85), rgba(14, 11, 7, 0.92));
+}
+
+.ub-step-num {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(235, 192, 102, 0.12);
+  pointer-events: none;
+}
+
+.ub-step small {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6bc5f;
+  margin-bottom: 6px;
+}
+
+.ub-step strong {
+  display: block;
+  font-size: 18px;
+  color: #fff4dc;
+  margin-bottom: 4px;
+}
+
+.ub-step p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #bfb29b;
+}
+
+@media (max-width: 820px) {
+  .ub-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .ub-showcase {
+    min-height: 230px;
+  }
+}

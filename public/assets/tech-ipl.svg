@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#33250b"/>
+      <stop offset="52%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c8"/>
+      <stop offset="35%" stop-color="#f5d78e"/>
+      <stop offset="70%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#4e3708"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.85"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#d4af37" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g transform="translate(320 205)" filter="url(#glow)">
+    <!-- Sound block pedestal -->
+    <ellipse cx="0" cy="86" rx="115" ry="22" fill="#2a1d06" stroke="#d4af37" stroke-opacity="0.5" stroke-width="2"/>
+    <ellipse cx="0" cy="76" rx="95" ry="18" fill="url(#gold)" opacity="0.85"/>
+    <!-- Gavel head & handle -->
+    <g transform="rotate(-32)">
+      <rect x="-56" y="-44" width="112" height="48" rx="10" fill="url(#gold)" stroke="#fff4c8" stroke-opacity="0.65" stroke-width="1.5"/>
+      <rect x="-66" y="-48" width="16" height="56" rx="5" fill="#d4af37" stroke="#fff4c8" stroke-opacity="0.5"/>
+      <rect x="50" y="-48" width="16" height="56" rx="5" fill="#d4af37" stroke="#fff4c8" stroke-opacity="0.5"/>
+      <rect x="-8" y="4" width="16" height="108" rx="8" fill="url(#gold)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="62%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2b210d"/>
+      <stop offset="52%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="28%" stop-color="#f5d78e"/>
+      <stop offset="62%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#5e430c"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5d78e"/>
+      <stop offset="50%" stop-color="#b88d24"/>
+      <stop offset="100%" stop-color="#2d1f05"/>
+    </linearGradient>
+    <radialGradient id="core" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fff7d6"/>
+      <stop offset="35%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#2b1e06"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.8"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#d4af37" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Precision CAD rings -->
+  <g fill="none" stroke="#d4af37" stroke-opacity="0.16">
+    <circle cx="490" cy="265" r="210" stroke-width="1" stroke-dasharray="6 8"/>
+    <circle cx="490" cy="265" r="175" stroke-width="1"/>
+    <line x1="250" y1="265" x2="730" y2="265" stroke-width="0.7"/>
+    <line x1="490" y1="35" x2="490" y2="495" stroke-width="0.7"/>
+  </g>
+  <!-- 3D Precision Turbine / Gear Assembly -->
+  <g transform="translate(490 265)" filter="url(#glow)">
+    <!-- Outer extruded gear shadow -->
+    <g transform="translate(8 14)" fill="#2a1d06">
+      <circle r="132"/>
+    </g>
+    <!-- Gear teeth -->
+    <g fill="url(#gold2)" stroke="#f5d78e" stroke-opacity="0.45" stroke-width="1">
+      <rect x="-18" y="-154" width="36" height="308" rx="4"/>
+      <rect x="-18" y="-154" width="36" height="308" rx="4" transform="rotate(30)"/>
+      <rect x="-18" y="-154" width="36" height="308" rx="4" transform="rotate(60)"/>
+      <rect x="-18" y="-154" width="36" height="308" rx="4" transform="rotate(90)"/>
+      <rect x="-18" y="-154" width="36" height="308" rx="4" transform="rotate(120)"/>
+      <rect x="-18" y="-154" width="36" height="308" rx="4" transform="rotate(150)"/>
+    </g>
+    <!-- Metallic bevel body -->
+    <circle r="126" fill="url(#gold1)" stroke="#fff2c2" stroke-opacity="0.6" stroke-width="1.5"/>
+    <circle r="102" fill="#120e08" stroke="#d4af37" stroke-width="2"/>
+    <!-- Inner turbine blades -->
+    <g fill="url(#gold1)" opacity="0.9">
+      <path d="M0-92 C28-64 36-30 14-8 L0 0 Z"/>
+      <path d="M0-92 C28-64 36-30 14-8 L0 0 Z" transform="rotate(60)"/>
+      <path d="M0-92 C28-64 36-30 14-8 L0 0 Z" transform="rotate(120)"/>
+      <path d="M0-92 C28-64 36-30 14-8 L0 0 Z" transform="rotate(180)"/>
+      <path d="M0-92 C28-64 36-30 14-8 L0 0 Z" transform="rotate(240)"/>
+      <path d="M0-92 C28-64 36-30 14-8 L0 0 Z" transform="rotate(300)"/>
+    </g>
+    <!-- Center hub -->
+    <circle r="38" fill="url(#core)" stroke="#fff3c4" stroke-width="1.5"/>
+    <circle r="16" fill="#0d0a06" stroke="#f5d78e" stroke-width="2"/>
+  </g>
+  <!-- Secondary interlocking bevel gear -->
+  <g transform="translate(295 390) scale(0.55)" opacity="0.72" filter="url(#glow)">
+    <g fill="url(#gold2)">
+      <rect x="-16" y="-135" width="32" height="270" rx="4"/>
+      <rect x="-16" y="-135" width="32" height="270" rx="4" transform="rotate(45)"/>
+      <rect x="-16" y="-135" width="32" height="270" rx="4" transform="rotate(90)"/>
+      <rect x="-16" y="-135" width="32" height="270" rx="4" transform="rotate(135)"/>
+    </g>
+    <circle r="108" fill="url(#gold1)"/>
+    <circle r="68" fill="#100d08" stroke="#d4af37" stroke-width="3"/>
+    <circle r="28" fill="url(#core)"/>
+  </g>
+</svg>

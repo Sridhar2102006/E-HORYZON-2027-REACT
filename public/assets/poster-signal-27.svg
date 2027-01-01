@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#4a2e08"/>
+      <stop offset="45%" stop-color="#171007"/>
+      <stop offset="100%" stop-color="#050403"/>
+    </radialGradient>
+    <radialGradient id="beacon" cx="50%" cy="28%" r="35%">
+      <stop offset="0%" stop-color="#ffd978" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#e59d2c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e59d2c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="55%" stop-color="#050403" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050403" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky)"/>
+  <circle cx="200" cy="168" r="145" fill="url(#beacon)"/>
+  <!-- Concentric signal waves -->
+  <g fill="none" stroke="#f3c563" stroke-opacity="0.32">
+    <circle cx="200" cy="168" r="44" stroke-width="1.5"/>
+    <circle cx="200" cy="168" r="78" stroke-width="1.2" stroke-dasharray="6 6"/>
+    <circle cx="200" cy="168" r="114" stroke-width="1"/>
+    <circle cx="200" cy="168" r="154" stroke-width="0.8" stroke-dasharray="3 9"/>
+  </g>
+  <circle cx="200" cy="168" r="14" fill="#ffe7a3"/>
+  <!-- Stars -->
+  <g fill="#ffe8b0" opacity="0.55">
+    <circle cx="58" cy="72" r="1.4"/><circle cx="114" cy="48" r="1"/>
+    <circle cx="312" cy="64" r="1.5"/><circle cx="348" cy="112" r="1.1"/>
+    <circle cx="72" cy="154" r="1.2"/><circle cx="290" cy="144" r="1"/>
+  </g>
+  <!-- Rooftop & silhouette -->
+  <path d="M0 430 L125 430 L125 395 L275 395 L275 422 L400 422 L400 600 L0 600 Z" fill="#090705"/>
+  <path d="M192 395 L192 342 C192 335 206 335 206 342 L208 395 Z" fill="#050403"/>
+  <circle cx="199" cy="328" r="8" fill="#050403"/>
+  <!-- Dish antenna -->
+  <path d="M238 395 L246 360 M232 364 Q252 344 266 364" fill="none" stroke="#c89a42" stroke-width="2.5"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+  <!-- Border frame -->
+  <rect x="16" y="16" width="368" height="568" fill="none" stroke="#d9b263" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="200" y="54" text-anchor="middle" fill="#e5be6b" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="4">THIRAI TRIVIA · OFFICIAL SELECTION</text>
+  <text x="200" y="486" text-anchor="middle" fill="#d9be82" font-family="Arial, sans-serif" font-size="11" letter-spacing="3.5">INNOVATIVE SHORT FILM</text>
+  <text x="200" y="534" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="2">SIGNAL 27</text>
+  <text x="200" y="562" text-anchor="middle" fill="#a8987a" font-family="Arial, sans-serif" font-size="10" letter-spacing="2.5">KEC STUDENT FILM UNIT · 2027</text>
+</svg>

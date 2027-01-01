@@ -1,0 +1,642 @@
+/* FabEX 3D Perspective Carousel — E-HORYZON 2K27 */
+.fabex-page {
+  background: #080808;
+  color: #F6F1E7;
+}
+
+/* Pitch-For-Tomorrow style cinematic mural hero for FabEX */
+body.fabex-page.ev-pft .pft-hero {
+  background: radial-gradient(ellipse at 78% 42%, #4a3312, #080808 64%);
+}
+
+body.fabex-page.ev-pft .pft-hero-art {
+  background: url(/assets/fabex-mural.webp) right center/cover no-repeat;
+}
+
+body.fabex-page.ev-pft .pft-hero-shade {
+  background:
+    linear-gradient(90deg, #080808f8 0%, #0b0805d4 34%, #0b080518 68%),
+    linear-gradient(0deg, #080808 0%, transparent 26%);
+}
+
+@media (max-width: 640px) {
+  body.fabex-page.ev-pft .pft-hero-art {
+    background-size: auto 320px;
+    background-position: 72% top;
+  }
+}
+
+.fabex-page .cat-hero {
+  background:
+    radial-gradient(ellipse at 78% 22%, rgba(212, 175, 55, 0.14), transparent 54%),
+    linear-gradient(160deg, #080808 0%, #100d09 58%, #080808 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.fabex-page .cat-hero h1 em {
+  background: linear-gradient(115deg, #F5D78E 0%, #D4AF37 55%, #9B7718 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fabex-page .cat-lead,
+.fabex-page .cat-section-head p,
+.fabex-page .cat-note {
+  color: #A39B8A;
+}
+
+/* 3D Carousel Container */
+.fabex-carousel {
+  position: relative;
+  padding: 18px 0 10px;
+  overflow-x: clip;
+  outline: none;
+}
+
+.fabex-stage-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fabex-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, 60vw, 640px);
+  perspective: 1450px;
+  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* Ambient 3D stage floor spotlight */
+.fabex-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: min(560px, 80%);
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.22), transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 3D Carousel Card */
+.bento-card {
+  --offset: 0;
+  --abs: 0;
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 0px;
+  --py: 0px;
+
+  position: absolute;
+  width: clamp(340px, 40vw, 500px);
+  height: clamp(500px, 54vw, 590px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #15120E;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(245, 215, 142, 0.14);
+  transform-style: preserve-3d;
+  transform:
+    translate3d(calc(var(--offset) * 340px), calc(var(--abs) * 16px), calc(var(--abs) * -155px))
+    rotateY(calc(var(--offset) * -26deg))
+    scale(calc(1 - var(--abs) * 0.12))
+    rotateX(var(--rx))
+    rotateY(var(--ry));
+  opacity: calc(1 - var(--abs) * 0.24);
+  filter: brightness(calc(1 - var(--abs) * 0.22));
+  transition:
+    transform 0.58s cubic-bezier(0.22, 0.85, 0.28, 1),
+    opacity 0.48s ease,
+    filter 0.48s ease,
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.bento-card[data-active="true"] {
+  border-color: rgba(245, 215, 142, 0.58);
+  box-shadow:
+    0 36px 82px rgba(0, 0, 0, 0.9),
+    0 0 42px rgba(212, 175, 55, 0.16),
+    inset 0 1px 0 rgba(245, 215, 142, 0.28);
+}
+
+.bento-card[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Animated metallic gold cursor border highlight on active card */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    400px circle at var(--mx) var(--my),
+    rgba(245, 215, 142, 0.78),
+    rgba(212, 175, 55, 0.22) 40%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bento-card[data-active="true"]:hover::before,
+.bento-card.is-touch::before {
+  opacity: 1;
+}
+
+/* Top-framed 3D Metallic Gold Artwork */
+.bento-art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 255px;
+  margin: 14px 14px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0907;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.bento-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: translate3d(var(--px), var(--py), 0) scale(1.03);
+  transition: transform 0.55s cubic-bezier(0.22, 0.85, 0.28, 1), filter 0.45s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.bento-card[data-active="true"]:hover .bento-art img {
+  transform: translate3d(var(--px), var(--py), 0) scale(1.08);
+  filter: brightness(1.08) contrast(1.04);
+}
+
+.bento-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.06) 0%, transparent 55%, rgba(21, 18, 14, 0.65) 100%);
+  pointer-events: none;
+}
+
+/* Card Header Index & Discipline Tag */
+.bento-head {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.bento-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #F5D78E;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.74);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  backdrop-filter: blur(8px);
+}
+
+.bento-cat {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F5D78E;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(21, 18, 14, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+/* Card Body */
+.bento-body {
+  position: relative;
+  z-index: 5;
+  transform: translateZ(24px);
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bento-title {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: #F6F1E7;
+}
+
+.bento-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #A39B8A;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bento-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 9px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+  font-size: 12px;
+  color: #F5D78E;
+}
+
+.bento-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bento-meta svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #D4AF37;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bento-actions {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.bento-btn {
+  --bx: 0px;
+  --by: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  transform: translate3d(var(--bx), var(--by), 0);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 0.85, 0.28, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.bento-btn-primary {
+  flex: 1;
+  border: 0;
+  color: #161004;
+  background: linear-gradient(125deg, #F5D78E 0%, #D4AF37 62%, #B58B1E 100%);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.2);
+}
+
+.bento-btn-primary:hover {
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.36);
+}
+
+.bento-btn-secondary {
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(21, 18, 14, 0.84);
+  color: #F6F1E7;
+}
+
+.bento-btn-secondary:hover {
+  border-color: #F5D78E;
+  background: rgba(38, 30, 18, 0.92);
+}
+
+/* Carousel Navigation Arrows */
+.fabex-nav {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(15, 12, 8, 0.9);
+  color: #F5D78E;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.fabex-nav:hover {
+  transform: scale(1.08);
+  border-color: #F5D78E;
+  background: #281f11;
+}
+
+/* Carousel Controls: Event Pill Tabs & Dots */
+.fabex-controls {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.fabex-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fabex-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(21, 18, 14, 0.82);
+  color: #A39B8A;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.fabex-tab:hover {
+  border-color: rgba(245, 215, 142, 0.55);
+  color: #F6F1E7;
+}
+
+.fabex-tab.active {
+  border-color: #F5D78E;
+  background: linear-gradient(125deg, rgba(245, 215, 142, 0.16), rgba(212, 175, 55, 0.1));
+  color: #F5D78E;
+}
+
+@media (max-width: 1023px) {
+  .bento-card {
+    transform:
+      translate3d(calc(var(--offset) * 250px), calc(var(--abs) * 14px), calc(var(--abs) * -145px))
+      rotateY(calc(var(--offset) * -24deg))
+      scale(calc(1 - var(--abs) * 0.14))
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+  }
+}
+
+@media (max-width: 639px) {
+  .fabex-stage {
+    height: 495px;
+  }
+
+  .bento-card {
+    width: min(290px, calc(100vw - 88px));
+    height: 465px;
+    transform:
+      translate3d(calc(var(--offset) * 155px), calc(var(--abs) * 12px), calc(var(--abs) * -150px))
+      rotateY(calc(var(--offset) * -22deg))
+      scale(calc(1 - var(--abs) * 0.18))
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+  }
+
+  .bento-art {
+    min-height: 215px;
+  }
+
+  .fabex-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+  }
+
+  .fabex-nav.prev { left: 0; }
+  .fabex-nav.next { right: 0; }
+
+  .fabex-nav:hover {
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .bento-art img,
+  .bento-btn,
+  .bento-card::before,
+  .carousel-talentia .bento-card[data-active="true"],
+  .carousel-talentia .fabex-stage::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   VARIANT 1: FabEX — Kinetic Blueprint 3D Orbital Arc
+   ========================================================= */
+.carousel-fabex .fabex-stage::before {
+  content: "";
+  position: absolute;
+  inset: 16px 4%;
+  border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  background-image:
+    linear-gradient(rgba(212, 175, 55, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.055) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.carousel-fabex .bento-card[data-active="true"] {
+  border-radius: 14px;
+  box-shadow:
+    0 36px 82px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(245, 215, 142, 0.22),
+    0 0 46px rgba(212, 175, 55, 0.18);
+}
+
+/* =========================================================
+   VARIANT 2: Technopreneur — 3D Executive Cascade Deck
+   ========================================================= */
+.carousel-tech .fabex-stage {
+  perspective: 1600px;
+}
+
+.carousel-tech .fabex-stage::after {
+  width: min(640px, 85%);
+  background: radial-gradient(ellipse at 42% 50%, rgba(245, 215, 142, 0.26), transparent 70%);
+}
+
+.carousel-tech .bento-card {
+  border-radius: 18px;
+  transform:
+    translate3d(calc(var(--offset) * 120px), calc(var(--abs) * -10px), calc(var(--abs) * -130px))
+    rotateZ(calc(var(--offset) * 4.5deg))
+    rotateY(calc(var(--offset) * -10deg))
+    scale(calc(1 - var(--abs) * 0.08))
+    rotateX(var(--rx))
+    rotateY(var(--ry));
+  transition:
+    transform 0.66s cubic-bezier(0.34, 1.28, 0.64, 1),
+    opacity 0.45s ease,
+    filter 0.45s ease,
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.carousel-tech .bento-card[data-active="false"]:hover {
+  filter: brightness(0.95);
+  border-color: rgba(245, 215, 142, 0.45);
+}
+
+.carousel-tech .bento-card[data-active="true"] {
+  box-shadow:
+    -24px 34px 72px rgba(0, 0, 0, 0.92),
+    0 0 38px rgba(212, 175, 55, 0.2),
+    inset 0 2px 0 rgba(255, 244, 200, 0.35);
+}
+
+.carousel-tech .fabex-tab.active {
+  border-radius: 8px;
+  background: linear-gradient(125deg, #F5D78E, #D4AF37);
+  color: #161004;
+  border-color: transparent;
+}
+
+/* =========================================================
+   VARIANT 3: Talentia — 3D Parabolic Arc & Floating Halo
+   ========================================================= */
+.carousel-talentia .fabex-stage::before {
+  content: "";
+  position: absolute;
+  width: min(460px, 76vw);
+  height: min(460px, 76vw);
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 215, 142, 0.22);
+  box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.07);
+  animation: talentiaHaloSpin 36s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.carousel-talentia .bento-card {
+  border-radius: 26px;
+  transform:
+    translate3d(calc(var(--offset) * 320px), calc(var(--abs) * var(--abs) * 24px), calc(var(--abs) * -120px))
+    rotateZ(calc(var(--offset) * 6deg))
+    rotateY(calc(var(--offset) * -16deg))
+    scale(calc(1 - var(--abs) * 0.13))
+    rotateX(var(--rx))
+    rotateY(var(--ry));
+  transition:
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.52s ease,
+    filter 0.52s ease,
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.carousel-talentia .bento-card[data-active="true"] {
+  animation: talentiaFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes talentiaHaloSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes talentiaFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -10px; }
+}
+
+@media (max-width: 1023px) {
+  .carousel-tech .bento-card {
+    transform:
+      translate3d(calc(var(--offset) * 85px), calc(var(--abs) * -8px), calc(var(--abs) * -120px))
+      rotateZ(calc(var(--offset) * 3.5deg))
+      scale(calc(1 - var(--abs) * 0.09))
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+  }
+
+  .carousel-talentia .bento-card {
+    transform:
+      translate3d(calc(var(--offset) * 230px), calc(var(--abs) * var(--abs) * 20px), calc(var(--abs) * -120px))
+      rotateZ(calc(var(--offset) * 5deg))
+      rotateY(calc(var(--offset) * -14deg))
+      scale(calc(1 - var(--abs) * 0.15))
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+  }
+}
+
+@media (max-width: 639px) {
+  .carousel-tech .bento-card {
+    transform:
+      translate3d(calc(var(--offset) * 42px), calc(var(--abs) * -6px), calc(var(--abs) * -110px))
+      rotateZ(calc(var(--offset) * 2.5deg))
+      scale(calc(1 - var(--abs) * 0.1))
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+  }
+
+  .carousel-talentia .bento-card {
+    transform:
+      translate3d(calc(var(--offset) * 150px), calc(var(--abs) * var(--abs) * 14px), calc(var(--abs) * -130px))
+      rotateZ(calc(var(--offset) * 4.5deg))
+      scale(calc(1 - var(--abs) * 0.18))
+      rotateX(var(--rx))
+      rotateY(var(--ry));
+  }
+}

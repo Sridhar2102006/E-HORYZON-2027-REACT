@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#38280d"/>
+      <stop offset="50%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6d1"/>
+      <stop offset="40%" stop-color="#f5d78e"/>
+      <stop offset="75%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#5a400a"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.85"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#f5d78e" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g transform="translate(320 190)" filter="url(#glow)">
+    <!-- Radiant rays -->
+    <g stroke="#f5d78e" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round">
+      <line x1="0" y1="-130" x2="0" y2="-104"/><line x1="-98" y1="-92" x2="-78" y2="-72"/>
+      <line x1="98" y1="-92" x2="78" y2="-72"/><line x1="-136" y1="-12" x2="-108" y2="-12"/>
+      <line x1="136" y1="-12" x2="108" y2="-12"/>
+    </g>
+    <!-- 3D Faceted Bulb / Venture Gem -->
+    <path d="M0 -84 A72 72 0 1 1 -44 46 C-34 56 -30 68 -30 78 H30 C30 68 34 56 44 46 A72 72 0 0 1 0 -84 Z" fill="url(#gold)" stroke="#fff4c8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <path d="M-16 14 L0 -26 L16 14" fill="none" stroke="#181207" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-26" y="84" width="52" height="14" rx="5" fill="#d4af37"/>
+    <rect x="-20" y="102" width="40" height="12" rx="5" fill="#9c781c"/>
+  </g>
+</svg>

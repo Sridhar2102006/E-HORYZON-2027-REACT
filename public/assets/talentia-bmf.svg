@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#31240b"/>
+      <stop offset="52%" stop-color="#15120e"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c8"/>
+      <stop offset="45%" stop-color="#f5d78e"/>
+      <stop offset="100%" stop-color="#7c5b14"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g transform="translate(320 200)" filter="url(#glow)">
+    <!-- 3D Interlocking Business Model Blocks -->
+    <polygon points="-110,-65 -20,-65 -20,75 -110,75" fill="#1b150b" stroke="url(#gold)" stroke-width="3"/>
+    <polygon points="-10,-85 110,-85 110,-5 -10,-5" fill="url(#gold)" opacity="0.92"/>
+    <polygon points="-10,10 110,10 110,85 -10,85" fill="#231a0c" stroke="#f5d78e" stroke-width="2.5"/>
+    <circle cx="-65" cy="5" r="18" fill="url(#gold)"/>
+    <line x1="20" y1="48" x2="82" y2="48" stroke="#f5d78e" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>
