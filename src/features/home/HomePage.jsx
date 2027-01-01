@@ -123,6 +123,15 @@ const GUEST_DOSSIERS = [
   ['Special Guest', 'SPOTLIGHT 06 · SPECIAL GUEST', 'Special festival guest announcement — stay tuned for the grand reveal ahead of E-HORYZON 2K27.']
 ];
 
+const INSTITUTIONAL_LOGOS = [
+  { src: '/assets/assuring.webp', alt: 'Kongu — Assuring the best' },
+  { src: '/assets/college.webp', alt: 'Kongu Engineering College' },
+  { src: '/assets/iic.webp', alt: "Institution's Innovation Council" },
+  { src: '/assets/emdc.webp', alt: 'EMDC', cls: 'emdc' },
+  { src: '/assets/tbi.webp', alt: 'TBI KEC' },
+  { src: '/assets/idealab.webp', alt: 'AICTE IDEA Lab' }
+];
+
 const TOP_BASE = [2.1, 1.25, 0.45, -0.35];
 const BOT_BASE = [2.45, 1.57, 0.68];
 
@@ -408,15 +417,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="institutions" id="institutions">
-        <h2>Institutional identities</h2>
-        <div className="logos">
-          <img src="/assets/assuring.webp" alt="Kongu — Assuring the best" />
-          <img src="/assets/college.webp" alt="Kongu Engineering College" />
-          <img src="/assets/iic.webp" alt="Institution's Innovation Council" />
-          <img src="/assets/emdc.webp" alt="EMDC" className="emdc" />
-          <img src="/assets/tbi.webp" alt="TBI KEC" />
-          <img src="/assets/idealab.webp" alt="AICTE IDEA Lab" />
+      <section className="institutions" id="institutions" aria-labelledby="institutions-heading">
+        <div className="wrap">
+          <h2 id="institutions-heading">Institutional identities</h2>
+          <div className="logos-tube">
+            <div className="logos-track">
+              {[...INSTITUTIONAL_LOGOS, ...INSTITUTIONAL_LOGOS].map((logo, idx) => (
+                <div key={idx} className={`logo-pill${logo.cls ? ` ${logo.cls}-pill` : ''}`} aria-hidden={idx >= INSTITUTIONAL_LOGOS.length ? 'true' : undefined}>
+                  <img src={logo.src} alt={idx >= INSTITUTIONAL_LOGOS.length ? '' : logo.alt} className={logo.cls} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

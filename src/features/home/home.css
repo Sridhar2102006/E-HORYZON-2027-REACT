@@ -210,3 +210,20 @@
 @media(max-width:850px){.guest-stage-head{grid-template-columns:1fr;gap:20px}}
 @media(max-width:640px){.guest-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.guest-card{height:260px}.guest-dossier{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.guest-live-dot{animation:none}.guest-card,.guest-portrait,.guest-beam{transition:none}}
+
+/* Glassmorphic Glass-Tube Marquee for Institutional Identities */
+.institutions{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(233,198,111,.10),transparent 68%),#090705!important;color:#f7f2e8!important;padding:52px 0 64px!important;border-bottom:1px solid #ab864233}
+.institutions .wrap{max-width:1460px;padding-left:clamp(16px,3vw,44px);padding-right:clamp(16px,3vw,44px)}
+.institutions h2{color:#cda95b;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 26px}
+.logos-tube{position:relative;width:100%;max-width:1420px;margin:0 auto;padding:24px 0;border-radius:999px;overflow:hidden;border:1px solid rgba(246,214,136,.34);background:linear-gradient(180deg,rgba(255,250,236,.16) 0%,rgba(255,245,220,.05) 44%,rgba(16,12,7,.44) 100%);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);box-shadow:0 26px 64px rgba(0,0,0,.7),inset 0 2px 4px rgba(255,249,232,.38),inset 0 -5px 12px rgba(0,0,0,.52),inset 0 0 32px rgba(233,198,111,.1);mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 94%,transparent 100%)}
+.logos-tube::before{content:"";position:absolute;left:3%;right:3%;top:6px;height:36%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);pointer-events:none;z-index:2}
+.logos-track{display:flex;align-items:center;gap:24px;width:max-content;padding-inline:16px;animation:glassTubeMarquee 26s linear infinite;will-change:transform}
+.logos-tube:hover .logos-track{animation-play-state:paused}
+@keyframes glassTubeMarquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+.logo-pill{flex:0 0 auto;height:84px;min-width:205px;padding:12px 30px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(252,249,242,.94);border:1px solid rgba(255,255,255,.78);box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 #fff;transition:transform .25s ease,box-shadow .25s ease}
+.logo-pill:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 28px rgba(233,198,111,.26),inset 0 1px 0 #fff}
+.logo-pill img{height:56px;width:auto;max-width:170px;object-fit:contain;display:block}
+.logo-pill.emdc-pill{min-width:116px;padding:10px 18px;background:#110e0a;border-color:rgba(233,198,111,.42)}
+.logo-pill img.emdc{height:58px;width:58px;background:transparent;padding:0}
+@media(max-width:720px){.institutions{padding:38px 0 46px!important}.logos-tube{padding:16px 0}.logos-track{gap:14px;animation-duration:20s}.logo-pill{height:64px;min-width:155px;padding:10px 20px}.logo-pill img{height:42px;max-width:128px}.logo-pill.emdc-pill{min-width:88px;padding:8px 12px}.logo-pill img.emdc{height:44px;width:44px}}
+@media(prefers-reduced-motion:reduce){.logos-track{animation:none;flex-wrap:wrap;justify-content:center;width:100%}}
