@@ -4,6 +4,7 @@ import { ParticleBackground } from '../../shared/animations/ParticleBackground';
 import { PitchTrophy3D } from '../../shared/animations/PitchTrophy3D';
 import { DetailsDialog } from '../../shared/components/DetailsDialog';
 import { Footer } from '../../shared/components/Footer';
+import { OdModal } from './components/OdModal';
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
 import { useScrollReveal } from '../../shared/hooks/useScrollReveal';
 import './home.css';
@@ -68,6 +69,12 @@ const DETAILS_MAP = {
     'Lineup to be announced',
     'Confirmed guest profiles will be published when the organizer announces them.',
     'No guest names or portraits are used as placeholders.'
+  ],
+  od: [
+    'On-Duty (OD) Letter',
+    'OD portal opens with 2027 launch',
+    'Registered participants of E-HORYZON 2K27 events will be able to request and download their official On-Duty (OD) letter once event attendance is verified.',
+    'No live OD letters are generated in this design preview.'
   ]
 };
 
@@ -154,6 +161,7 @@ export function HomePage() {
   );
   const [introKey, setIntroKey] = useState(0);
   const [modalKey, setModalKey] = useState(null);
+  const [odOpen, setOdOpen] = useState(false);
 
   // Countdown state
   const [countdown, setCountdown] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
@@ -319,17 +327,21 @@ export function HomePage() {
         <div className="atmosphere" />
         <div className="vignette" />
         <header className="nav">
-          <a className="brand" href="#home" aria-label="E-HORYZON 2K27 home">
-            E-HORYZON<span>2K27</span>
+          <a className="brand brand-logo" href="#home" aria-label="Kongu Engineering College — E-HORYZON 2K27 home">
+            <img src="/assets/kec-brand.webp" alt="Kongu Engineering College — Transform Yourself" />
           </a>
-          <nav aria-label="Main">
-            <a href="#events">Events</a>
-            <Link to="/schedule">Schedule</Link>
-            <a href="#guests">Guests</a>
-            <Link to="/about">About</Link>
+          <nav className="nav-glass" aria-label="Main">
+            <Link className="nav-glass-link" to="/about">
+              ABOUT IEF
+            </Link>
+            
           </nav>
-          <button type="button" className="nav-cta" onClick={() => setModalKey('register')}>
-            Registration
+          <button type="button" className="nav-glass-link nav-od-btn" onClick={() => setOdOpen(true)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+                <path d="M14 3v5h5M9 13l2 2 4-4" />
+              </svg>
+              <span>GET YOUR OD</span>
           </button>
         </header>
         <div key={introKey} ref={introRef} className="hero-content animate" id="intro">
@@ -944,6 +956,8 @@ export function HomePage() {
         doneLabel="Back to preview"
         onClose={() => setModalKey(null)}
       />
+
+      <OdModal open={odOpen} onClose={() => setOdOpen(false)} />
     </main>
   );
 }
