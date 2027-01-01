@@ -683,81 +683,23 @@ export function HomePage() {
         </div>
         <article className="bazaar-card">
           <div className="bazaar-body">
-            <span className="bazaar-badge">
-              <span className="bazaar-badge-dot" aria-hidden="true" />
-              Shops &amp; Stalls Experience
-            </span>
+            <p className="bazaar-kicker">Shops &amp; Stalls</p>
             <h2 id="bazaar-heading" className="bazaar-title">
               UDYAMI
               <br />
               <em>BAZZAR</em>
             </h2>
             <p className="bazaar-subtitle">
-              A vibrant campus marketplace bringing together student-led startups, creative brands, food pop-ups and live commerce.
+              Student startups, food pop-ups, and creator booths across the KEC campus.
             </p>
-            <ul className="bazaar-meta" aria-label="Bazaar details">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="3" />
-                  <path d="M3 10h18M8 3v4M16 3v4" />
-                </svg>
-                <span>2027 dates to be announced</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 9l1.5-5h13L20 9M4 9v1a2.5 2.5 0 0 0 5 0V9m0 1a2.5 2.5 0 0 0 5 0V9m0 1a2.5 2.5 0 0 0 5 0V9M5.5 13v7h13v-7" />
-                </svg>
-                <span>Live Stalls &amp; Pop-Up Fair</span>
-              </li>
-              <li className="bazaar-meta-venue">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 21s7-6.2 7-11.2a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z" />
-                  <circle cx="12" cy="9.8" r="2.6" />
-                </svg>
-                <span>Kongu Engineering College Campus</span>
-              </li>
-            </ul>
+            <p className="bazaar-line">Kongu Engineering College · 2027 Dates TBA</p>
             <div className="bazaar-actions">
               <button type="button" className="bazaar-btn-primary" onClick={() => setModalKey('bazaar-stall')}>
                 Stall Enquiries <span aria-hidden="true">→</span>
               </button>
               <Link className="bazaar-btn-secondary" to="/udyami-bazzar">
-                Explore Bazaar →
+                Explore Bazaar
               </Link>
-              <button type="button" className="bazaar-btn-secondary" onClick={() => setModalKey('shops')}>
-                Explore Highlights
-              </button>
-            </div>
-            <div className="bazaar-divider" aria-hidden="true" />
-            <div className="bazaar-highlights" aria-label="Marketplace highlights">
-              <div className="bazaar-hl">
-                <span>01</span>
-                <div>
-                  <strong>Student Ventures</strong>
-                  <small>Prototypes, handmade goods &amp; indie brands</small>
-                </div>
-              </div>
-              <div className="bazaar-hl">
-                <span>02</span>
-                <div>
-                  <strong>Food &amp; Pop-Ups</strong>
-                  <small>Curated snacks, treats &amp; refreshments</small>
-                </div>
-              </div>
-              <div className="bazaar-hl">
-                <span>03</span>
-                <div>
-                  <strong>Creator Booths</strong>
-                  <small>Art, prints, apparel &amp; campus merch</small>
-                </div>
-              </div>
-              <div className="bazaar-hl">
-                <span>04</span>
-                <div>
-                  <strong>Real Commerce</strong>
-                  <small>Live sales &amp; direct customer feedback</small>
-                </div>
-              </div>
             </div>
           </div>
           <div className="bazaar-media" role="img" aria-label="Modern night pop-up market pavilions glowing with warm burnished gold lights and shoppers">
@@ -766,45 +708,7 @@ export function HomePage() {
         </article>
       </section>
 
-      <section id="schedule" className="schedule">
-        <div className="wrap schedule-grid">
-          <div>
-            <p className="eyebrow">The timeline</p>
-            <h2>
-              Make time
-              <br />
-              for <em>innovation.</em>
-            </h2>
-            <p>The 2027 dates and session schedule will appear here once finalized.</p>
-          </div>
-          <div className="schedule-panel">
-            <div className="schedule-top">
-              <span>Event schedule</span>
-              <span className="status">Coming soon</span>
-            </div>
-            <div className="schedule-data">
-              <div>
-                <small>Event dates</small>
-                <strong>To be announced</strong>
-              </div>
-              <div>
-                <small>Event venue</small>
-                <strong>To be confirmed</strong>
-              </div>
-              <div>
-                <small>Registration window</small>
-                <strong>To be announced</strong>
-              </div>
-            </div>
-            <Link className="outline" to="/schedule">
-              Explore programme preview
-            </Link>{' '}
-            <button type="button" className="outline" onClick={() => setModalKey('rules')}>
-              View rules &amp; eligibility
-            </button>
-          </div>
-        </div>
-      </section>
+      
 
       <section id="guests" className="guest-stage wrap" aria-labelledby="guest-heading">
         <div className="guest-stage-head">
@@ -898,42 +802,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="about wrap">
-        <div>
-          <p className="eyebrow">About E-HORYZON</p>
-          <h2>
-            Innovation meets
-            <br />
-            <em>entrepreneurship.</em>
-          </h2>
-          <p>Organized by the Innovation and Entrepreneurship Forum at Kongu Engineering College.</p>
-          <Link className="outline" to="/about">
-            Explore our ecosystem
-          </Link>
-        </div>
-        <div className="about-side">
-          <span>TECHNOLOGY</span>
-          <span>INNOVATION</span>
-          <span>ENTREPRENEURSHIP</span>
-        </div>
-      </section>
 
-      <section className="register-band wrap" id="registration">
-        <div>
-          <p className="eyebrow">E-HORYZON 2K27</p>
-          <h2>
-            Ready for the
-            <br />
-            <em>next horizon?</em>
-          </h2>
-        </div>
-        <div>
-          <p>Registration details will be announced with the official program.</p>
-          <button type="button" className="primary" onClick={() => setModalKey('register')}>
-            Registration status
-          </button>
-        </div>
-      </section>
 
       <Footer
         topHref="#home"
