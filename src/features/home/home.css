@@ -168,7 +168,7 @@
 
 /* Cinematic Guest Reveal Stage */
 .guest-stage{padding-top:96px;padding-bottom:96px}
-.guest-stage-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:34px;align-items:end;margin-bottom:36px}
+.guest-stage-head{display:flex;justify-content:space-between;align-items:flex-end;gap:34px;flex-wrap:wrap;margin-bottom:36px}
 .guest-stage-head h2{font-size:clamp(38px,4.8vw,68px);font-weight:500;line-height:1.03;letter-spacing:-.05em;margin:0}
 .guest-stage-head h2 em{font-style:normal;color:#e4bd67}
 .guest-stage-right{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
@@ -266,6 +266,21 @@
 .od-result-badge{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9ce8ad;padding:4px 10px;border-radius:999px;border:1px solid #6ec78255}
 .od-result strong{font-size:16px;color:#fff}
 .od-result p{margin:0;font-size:13.5px;line-height:1.55;color:#d3e5d7}
+
+/* Cinematic Split-Shutter & Split-Fill Guest Reveal */
+.guest-card{isolation:isolate}
+.guest-shutter{position:absolute;top:0;bottom:0;width:50%;z-index:2;pointer-events:none;background:linear-gradient(180deg,#120e09 0%,#090704 52%,#100c07 100%);transition:transform .68s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.guest-shutter-left{left:0;border-right:1px solid rgba(235,192,102,.22);background-image:repeating-linear-gradient(180deg,transparent 0 18px,rgba(235,192,102,.03) 18px 19px),linear-gradient(90deg,#080604,#140f09)}
+.guest-shutter-right{right:0;border-left:1px solid rgba(235,192,102,.22);background-image:repeating-linear-gradient(180deg,transparent 0 18px,rgba(235,192,102,.03) 18px 19px),linear-gradient(270deg,#080604,#140f09)}
+.guest-split-seam{position:absolute;top:16%;bottom:24%;left:50%;width:2px;transform:translateX(-50%);z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(246,214,136,.75) 50%,transparent);box-shadow:0 0 18px rgba(246,214,136,.5);transition:opacity .35s ease,transform .55s ease}
+.guest-card:hover:not(.is-lit) .guest-shutter-left{transform:translateX(-14%)}
+.guest-card:hover:not(.is-lit) .guest-shutter-right{transform:translateX(14%)}
+.guest-card.is-lit .guest-shutter-left{transform:translateX(-102%);opacity:.15}
+.guest-card.is-lit .guest-shutter-right{transform:translateX(102%);opacity:.15}
+.guest-card.is-lit .guest-split-seam{opacity:0;transform:translateX(-50%) scaleY(1.25)}
+.guest-card-top,.guest-card-foot{z-index:3}
+.guest-card.is-lit .guest-name{background:linear-gradient(90deg,#fff7e8 0%,#ffe08c 45%,#c9932c 55%,#5a482a 100%);background-size:220% 100%;background-position:0% 0%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:splitTextFill .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes splitTextFill{0%{background-position:100% 0%;clip-path:inset(0 50% 0 50%)}100%{background-position:0% 0%;clip-path:inset(0 0 0 0)}}
 .nav .brand-logo{display:inline-flex;align-items:center;padding:7px 14px;border-radius:10px;background:rgba(255,255,255,.94);border:1px solid rgba(246,214,136,.38);box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .2s ease,box-shadow .2s ease}
 .nav .brand-logo:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(233,198,111,.22)}
 .nav .brand-logo img{height:38px;width:auto;display:block;object-fit:contain}

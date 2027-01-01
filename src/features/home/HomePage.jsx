@@ -720,18 +720,7 @@ export function HomePage() {
               <em>behind the momentum.</em>
             </h2>
           </div>
-          <div className="guest-stage-right">
-            <p>Six visionary speakers, founders and industry leaders — identities unlock sequentially ahead of E-HORYZON 2K27.</p>
-            <div className="guest-controls">
-              <span className="guest-live-pill">
-                <span className="guest-live-dot" aria-hidden="true" />
-                Lineup Classified · 06 Slots
-              </span>
-              <button type="button" className="outline" onClick={() => setModalKey('guests')}>
-                Announcement status
-              </button>
-            </div>
-          </div>
+          
         </div>
 
         <div className="guest-deck" role="list" aria-label="Mystery guest lineup">
@@ -749,6 +738,9 @@ export function HomePage() {
               >
                 <span className="guest-beam" aria-hidden="true" />
                 <span className="guest-portrait" aria-hidden="true" />
+                <span className="guest-shutter guest-shutter-left" aria-hidden="true" />
+                <span className="guest-shutter guest-shutter-right" aria-hidden="true" />
+                <span className="guest-split-seam" aria-hidden="true" />
                 <span className="guest-vignette" aria-hidden="true" />
                 <span className="guest-card-top">
                   <span className="guest-slot">{String(idx + 1).padStart(2, '0')}</span>
@@ -769,7 +761,7 @@ export function HomePage() {
           })}
         </div>
 
-        <div className="guest-dossier" aria-live="polite">
+        {/* <div className="guest-dossier" aria-live="polite">
           <div className="guest-dossier-info">
             <span className="guest-dossier-tag" id="guest-dossier-tag">
               {GUEST_DOSSIERS[guestIdx][1]}
@@ -799,7 +791,7 @@ export function HomePage() {
               →
             </button>
           </div>
-        </div>
+        </div> */}
       </section>
 
 
