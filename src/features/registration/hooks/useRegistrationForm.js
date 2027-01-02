@@ -5,6 +5,7 @@ import { validateRegistration } from '../validation/registrationSchema';
 
 export function useRegistrationForm(ev, selectedTheme) {
   const [participationType, setParticipationType] = useState(null);
+  const [step, setStep] = useState(1);
   const [teamName, setTeamName] = useState('');
   const [leadName, setLeadName] = useState('');
   const [leadRoll, setLeadRoll] = useState('');
@@ -42,6 +43,48 @@ export function useRegistrationForm(ev, selectedTheme) {
 
   const updateMember = (idx, field, value) => {
     setMembers((prev) => prev.map((m, i) => (i === idx ? { ...m, [field]: value } : m)));
+  };
+
+  const setTeamSize = (targetSize) => {
+    const clamped = Math.max(1, Math.min(ev.maxTeam, Number(targetSize) || 1));
+    const desiredExtra = clamped - 1;
+    setMembers((prev) => {
+      if (prev.length === desiredExtra) return prev;
+      if (prev.length > desiredExtra) return prev.slice(0, desiredExtra);
+      const extra = Array.from({ length: desiredExtra - prev.length }, () => ({
+        name: '',
+        roll: '',
+        mobile: '',
+        email: ''
+      }));
+      return [...prev, ...extra];
+    });
+  };
+
+  const goToDetails = () => {
+    if (!participationType) return;
+    setErrors({});
+    setStep(2);
+  };
+
+  const goToPayment = () => {
+    const nextErrors = validateRegistration({
+      participationType,
+      teamName,
+      leadName,
+      leadRoll,
+      leadCollege,
+      leadDeptSelect,
+      leadDeptText,
+      leadMobile,
+      leadEmail,
+      members,
+      paymentFiles,
+      skipProof: true
+    });
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+    setStep(3);
   };
 
   const handleSubmit = async (e) => {
@@ -86,6 +129,7 @@ export function useRegistrationForm(ev, selectedTheme) {
   };
 
   const handleReset = () => {
+    setStep(1);
     setTeamName('');
     setLeadName('');
     setLeadRoll('');
@@ -103,6 +147,8 @@ export function useRegistrationForm(ev, selectedTheme) {
 
   return {
     participationType,
+    step,
+    setStep,
     isIntra,
     teamName,
     setTeamName,
@@ -133,6 +179,9 @@ export function useRegistrationForm(ev, selectedTheme) {
     memberCount,
     totalFee,
     selectType,
+    setTeamSize,
+    goToDetails,
+    goToPayment,
     addMember,
     removeMember,
     updateMember,

@@ -9,7 +9,8 @@ export function validateRegistration({
   leadMobile,
   leadEmail,
   members,
-  paymentFiles
+  paymentFiles,
+  skipProof = false
 }) {
   const errors = {};
   const isIntra = participationType === 'intra';
@@ -40,7 +41,7 @@ export function validateRegistration({
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email.trim())) errors[`member_${idx}_email`] = true;
   });
 
-  if (!paymentFiles.length) errors.proof = true;
+  if (!skipProof && !paymentFiles.length) errors.proof = true;
 
   return errors;
 }
