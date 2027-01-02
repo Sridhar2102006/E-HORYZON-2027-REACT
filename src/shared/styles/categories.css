@@ -30,7 +30,8 @@
 
 /* Hero theme backgrounds using existing generated assets */
 .cat-hero-bg.bg-fabex{background-image:url(/assets/arena-art.png);background-size:200% 200%;background-position:0 0}
-.cat-hero-bg.bg-tech{background-image:url(/assets/arena-art.png);background-size:200% 200%;background-position:100% 0}
+.cat-hero-bg.bg-tech{background-image:url(/assets/technopreneur-backdrop.webp);background-size:cover;background-position:center right;opacity:.92;filter:saturate(1.05) brightness(1)}
+.cat-hero:has(.bg-tech)::after{background:linear-gradient(90deg,#080604f5 0%,#080604cc 38%,#08060433 74%,#0806041a 100%),linear-gradient(180deg,#08060433 0%,transparent 25%,transparent 75%,#080604 100%)}
 .cat-hero-bg.bg-talentia{background-image:url(/assets/arena-art.png);background-size:200% 200%;background-position:0 100%}
 .cat-hero-bg.bg-thirai{background-image:url(/assets/movies-art.jpg);background-size:cover;background-position:center 35%;opacity:.42}
 

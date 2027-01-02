@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BentoCarousel } from '../../shared/components/BentoCarousel';
 import { DetailsDialog } from '../../shared/components/DetailsDialog';
 import { useBodyClass } from '../../shared/hooks/useBodyClass';
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
 import { ArenaLayout } from '../../shared/layouts/ArenaLayout';
 import '../../shared/styles/categories.css';
+import '../registration/registration.css';
 import './technopreneur.css';
 
 const TECH_ITEMS = [
@@ -58,49 +60,55 @@ const TECH_ITEMS = [
 
 export function TechnopreneurPage() {
   useDocumentTitle('Technopreneur | E-HORYZON 2K27');
-  useBodyClass('cat-page fabex-page');
+  useBodyClass('cat-page fabex-page tech-pft ev-pft');
   const [modalItem, setModalItem] = useState(null);
 
   return (
     <ArenaLayout active="technopreneur">
-      <section className="cat-hero" aria-labelledby="cat-title">
-        <div className="cat-hero-bg bg-tech" aria-hidden="true" />
-        <div className="cat-hero-inner">
-          <div>
-            <p className="cat-crumb">
-              <a href="/">Home</a> <span>/</span> <a href="/#events">Arenas</a> <span>/</span> <span>Technopreneur</span>
-            </p>
-            <span className="cat-badge">
-              <span className="cat-badge-dot" aria-hidden="true" />
-              Entrepreneurship Arena
-            </span>
-            <h1 id="cat-title">
-              <em>Technopreneur</em>
-            </h1>
-            <p className="cat-lead">
-              Four high-energy business, strategy, pitching and digital storytelling events spanning franchise auctions, live market trading, venture plans and creative reels.
-            </p>
+      <section className="pft-hero" aria-labelledby="cat-title">
+        <div className="pft-hero-art" aria-hidden="true" />
+        <div className="pft-hero-shade" aria-hidden="true" />
+        <div className="pft-hero-content">
+          <p className="pft-eyebrow">ENTREPRENEURSHIP ARENA</p>
+          <h1 id="cat-title">
+            <em>Technopreneur.</em>
+          </h1>
+          <p className="pft-hero-lead">
+            Four high-energy business, strategy, pitching and digital storytelling events spanning franchise auctions, live market trading, venture plans and creative reels.
+          </p>
+          <div className="pft-prize">
+            <span className="pft-prize-label">EVENT LINEUP</span>
+            <strong>4 Events</strong>
           </div>
-          <div className="cat-stats" aria-label="Technopreneur overview">
-            <div className="cat-stat">
-              <small>Lineup</small>
-              <strong className="gold">4 Events</strong>
-            </div>
-            <div className="cat-stat">
-              <small>Dates</small>
-              <strong>2027 TBA</strong>
-            </div>
-            <div className="cat-stat">
-              <small>Category</small>
-              <strong>Business</strong>
-            </div>
-            <div className="cat-stat">
-              <small>Venue</small>
-              <strong>KEC Campus</strong>
-            </div>
+          <div className="pft-hero-actions">
+            <a className="pft-gold-btn" href="#events-heading">
+              Explore 4 Events ↓
+            </a>
+            <Link className="pft-outline-btn" to="/schedule">
+              View schedule
+            </Link>
           </div>
         </div>
       </section>
+
+      <div className="pft-facts" aria-label="Technopreneur overview">
+        <div>
+          <small>Lineup</small>
+          <strong>4 Events</strong>
+        </div>
+        <div>
+          <small>Category</small>
+          <strong>Business</strong>
+        </div>
+        <div>
+          <small>Dates</small>
+          <strong>2027 · TBA</strong>
+        </div>
+        <div>
+          <small>Venue</small>
+          <strong>KEC Campus</strong>
+        </div>
+      </div>
 
       <section className="cat-main" aria-labelledby="events-heading">
         <div className="cat-section-head">

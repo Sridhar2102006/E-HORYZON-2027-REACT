@@ -661,9 +661,7 @@ export function HomePage() {
             <div className="arena-info" aria-live="polite">
               <p id="arena-description">{ARENA_ITEMS[arenaActive].desc}</p>
             </div>
-            <Link id="arena-explore" className="primary arena-explore" to={ARENA_ITEMS[arenaActive].route}>
-              Explore category <span aria-hidden="true">↗</span>
-            </Link>
+            
           </div>
           <div className="arena-progress" aria-hidden="true">
             {ARENA_ITEMS.map((item, i) => (
