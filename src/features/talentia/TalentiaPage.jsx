@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArenaNav } from '../../shared/components/ArenaNav';
 import { DetailsDialog } from '../../shared/components/DetailsDialog';
 import { useBodyClass } from '../../shared/hooks/useBodyClass';
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
 import { getInitials } from '../../shared/utils/formatters';
 import { GuidelinesViewerModal } from '../registration/components/GuidelinesViewerModal';
 import { RegistrationStudio } from '../registration/components/RegistrationStudio';
+import '../../shared/styles/categories.css';
 import '../registration/registration.css';
 import '../flagship/pitch-for-tomorrow/pitch-for-tomorrow.css';
 import { eventConfig } from './event.config';
@@ -28,19 +30,7 @@ export function TalentiaPage() {
 
   return (
     <>
-      <header className="ev-topbar">
-        <Link className="ev-back" id="ev-back" to={ev.backUrl || '/#events'}>
-          ← Back to <span id="ev-back-label">{ev.backLabel || 'Arenas'}</span>
-        </Link>
-        <div className="ev-topbar-right">
-          <span className="ev-cat-pill" id="ev-cat-pill">
-            {ev.category}
-          </span>
-          <Link className="brand" to="/">
-            E-HORYZON<span>2K27</span>
-          </Link>
-        </div>
-      </header>
+      <ArenaNav active="talentia" />
 
       <main>
         <section className="pft-hero" id="pft-hero" aria-labelledby="pft-hero-title">
@@ -53,9 +43,7 @@ export function TalentiaPage() {
           <div className="pft-hero-content">
             <p className="pft-eyebrow">{ev.category.toUpperCase()}</p>
             <h1 id="pft-hero-title">
-              TALENTIA
-              <br />
-              <em>Cultural Fest.</em>
+              <em>TALENTIA</em>
             </h1>
             <p className="pft-hero-lead">
               {ev.tagline} Day 1 – Singing (Solo, Duet, Group) · Day 2 – Dance (Solo, Duo, Group) · Day 3 – Open Talent Showcase.
@@ -234,26 +222,49 @@ export function TalentiaPage() {
             </div>
           </section>
 
-          <RegistrationStudio
-            event={ev}
-            selectedTheme={selectedSegment}
-            onUpiPreview={(amount) =>
-              setInfoModal({
-                label: 'Payment Preview',
-                title: `UPI Payment · ₹${amount}`,
-                copy: `In the live 2027 portal, tapping Pay using UPI App will launch PhonePe, Paytm, BHIM or GPay with the official IEF@KEC UPI handle for ₹${amount}.`,
-                status: 'No live transactions are processed in this preview.'
-              })
-            }
-            onWhatsappPreview={(eventItem) =>
-              setInfoModal({
-                label: 'Unlocked Community Channel',
-                title: `${eventItem.title} · WhatsApp Group`,
-                copy: `Your registration is recorded. In production, the verified server-owned invite link for ${eventItem.title} opens directly from here.`,
-                status: 'You can also reach the event coordinators listed above for queries.'
-              })
-            }
-          />
+          {!selectedSegment ? (
+            <section className="reg-card talentia-reg-gate" id="registration" aria-labelledby="talentia-gate-heading">
+              <div className="talentia-gate-seam" aria-hidden="true" />
+              <div className="talentia-gate-body">
+                <span className="talentia-gate-pill">01 · Select Segment First</span>
+                <h2 id="talentia-gate-heading">Choose a performance segment</h2>
+                <p>
+                  Select <strong>Day 1 · Singing</strong>, <strong>Day 2 · Dance</strong>, or{' '}
+                  <strong>Day 3 · Open Talent Showcase</strong> on the left to unlock and open registration.
+                </p>
+              </div>
+            </section>
+          ) : (
+            <div key={selectedSegment} className="talentia-reg-reveal">
+              <span className="talentia-shutter talentia-shutter-left" aria-hidden="true" />
+              <span className="talentia-shutter talentia-shutter-right" aria-hidden="true" />
+              <span className="talentia-split-seam" aria-hidden="true" />
+              <div className="talentia-selected-bar">
+                <span>Selected Segment</span>
+                <strong>{selectedSegment}</strong>
+              </div>
+              <RegistrationStudio
+                event={ev}
+                selectedTheme={selectedSegment}
+                onUpiPreview={(amount) =>
+                  setInfoModal({
+                    label: 'Payment Preview',
+                    title: `UPI Payment · ₹${amount}`,
+                    copy: `In the live 2027 portal, tapping Pay using UPI App will launch PhonePe, Paytm, BHIM or GPay with the official IEF@KEC UPI handle for ₹${amount}.`,
+                    status: 'No live transactions are processed in this preview.'
+                  })
+                }
+                onWhatsappPreview={(eventItem) =>
+                  setInfoModal({
+                    label: 'Unlocked Community Channel',
+                    title: `${eventItem.title} · WhatsApp Group`,
+                    copy: `Your registration is recorded. In production, the verified server-owned invite link for ${eventItem.title} opens directly from here.`,
+                    status: 'You can also reach the event coordinators listed above for queries.'
+                  })
+                }
+              />
+            </div>
+          )}
         </div>
       </main>
 

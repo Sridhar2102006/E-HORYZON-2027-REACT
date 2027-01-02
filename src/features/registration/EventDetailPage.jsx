@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EHORYZON_EVENTS, EVENT_ART } from '../../config/eventsData';
+import { ArenaNav } from '../../shared/components/ArenaNav';
 import { DetailsDialog } from '../../shared/components/DetailsDialog';
 import { useBodyClass } from '../../shared/hooks/useBodyClass';
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
+import '../../shared/styles/categories.css';
 import './registration.css';
 import '../flagship/pitch-for-tomorrow/pitch-for-tomorrow.css';
 import { GuidelinesViewerModal } from './components/GuidelinesViewerModal';
@@ -73,19 +75,23 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
 
   return (
     <>
-      <header className="ev-topbar">
-        <Link className="ev-back" id="ev-back" to={ev.backUrl || '/'}>
-          ← Back to <span id="ev-back-label">{ev.backLabel || 'Events'}</span>
-        </Link>
-        <div className="ev-topbar-right">
-          <span className="ev-cat-pill" id="ev-cat-pill">
-            {ev.category}
-          </span>
-          <Link className="brand" to="/">
-            E-HORYZON<span>2K27</span>
+      {isDedicatedPft ? (
+        <ArenaNav active="flagship" />
+      ) : (
+        <header className="ev-topbar">
+          <Link className="ev-back" id="ev-back" to={ev.backUrl || '/'}>
+            ← Back to <span id="ev-back-label">{ev.backLabel || 'Events'}</span>
           </Link>
-        </div>
-      </header>
+          <div className="ev-topbar-right">
+            <span className="ev-cat-pill" id="ev-cat-pill">
+              {ev.category}
+            </span>
+            <Link className="brand" to="/">
+              E-HORYZON<span>2K27</span>
+            </Link>
+          </div>
+        </header>
+      )}
 
       <main>
         {isEditorial && (
@@ -344,26 +350,70 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
             </div> */}
           </section>
 
-          <RegistrationStudio
-            event={ev}
-            selectedTheme={selectedTheme}
-            onUpiPreview={(amount) =>
-              setInfoModal({
-                label: 'Payment Preview',
-                title: `UPI Payment · ₹${amount}`,
-                copy: `In the live 2027 portal, tapping Pay using UPI App will launch PhonePe, Paytm, BHIM or GPay with the official IEF@KEC UPI handle for ₹${amount}.`,
-                status: 'No live transactions are processed in this preview.'
-              })
-            }
-            onWhatsappPreview={(eventItem) =>
-              setInfoModal({
-                label: 'Unlocked Community Channel',
-                title: `${eventItem.title} · WhatsApp Group`,
-                copy: `Your registration is recorded. In production, the verified server-owned invite link for ${eventItem.title} opens directly from here.`,
-                status: 'You can also reach the event coordinators listed above for queries.'
-              })
-            }
-          />
+          {isDedicatedPft && !selectedTheme ? (
+            <section className="reg-card talentia-reg-gate" id="registration" aria-labelledby="pft-gate-heading">
+              <div className="talentia-gate-seam" aria-hidden="true" />
+              <div className="talentia-gate-body">
+                <span className="talentia-gate-pill">01 · Select Theme First</span>
+                <h2 id="pft-gate-heading">Choose a daily theme</h2>
+                <p>
+                  Select any of the five daily themes under <strong>Choose your arena</strong> on the left to unlock and
+                  open Pitch Forge registration.
+                </p>
+              </div>
+            </section>
+          ) : isDedicatedPft ? (
+            <div key={selectedTheme} className="talentia-reg-reveal">
+              <span className="talentia-shutter talentia-shutter-left" aria-hidden="true" />
+              <span className="talentia-shutter talentia-shutter-right" aria-hidden="true" />
+              <span className="talentia-split-seam" aria-hidden="true" />
+              <div className="talentia-selected-bar">
+                <span>Selected Theme</span>
+                <strong>{selectedTheme}</strong>
+              </div>
+              <RegistrationStudio
+                event={ev}
+                selectedTheme={selectedTheme}
+                onUpiPreview={(amount) =>
+                  setInfoModal({
+                    label: 'Payment Preview',
+                    title: `UPI Payment · ₹${amount}`,
+                    copy: `In the live 2027 portal, tapping Pay using UPI App will launch PhonePe, Paytm, BHIM or GPay with the official IEF@KEC UPI handle for ₹${amount}.`,
+                    status: 'No live transactions are processed in this preview.'
+                  })
+                }
+                onWhatsappPreview={(eventItem) =>
+                  setInfoModal({
+                    label: 'Unlocked Community Channel',
+                    title: `${eventItem.title} · WhatsApp Group`,
+                    copy: `Your registration is recorded. In production, the verified server-owned invite link for ${eventItem.title} opens directly from here.`,
+                    status: 'You can also reach the event coordinators listed above for queries.'
+                  })
+                }
+              />
+            </div>
+          ) : (
+            <RegistrationStudio
+              event={ev}
+              selectedTheme={selectedTheme}
+              onUpiPreview={(amount) =>
+                setInfoModal({
+                  label: 'Payment Preview',
+                  title: `UPI Payment · ₹${amount}`,
+                  copy: `In the live 2027 portal, tapping Pay using UPI App will launch PhonePe, Paytm, BHIM or GPay with the official IEF@KEC UPI handle for ₹${amount}.`,
+                  status: 'No live transactions are processed in this preview.'
+                })
+              }
+              onWhatsappPreview={(eventItem) =>
+                setInfoModal({
+                  label: 'Unlocked Community Channel',
+                  title: `${eventItem.title} · WhatsApp Group`,
+                  copy: `Your registration is recorded. In production, the verified server-owned invite link for ${eventItem.title} opens directly from here.`,
+                  status: 'You can also reach the event coordinators listed above for queries.'
+                })
+              }
+            />
+          )}
         </div>
       </main>
 

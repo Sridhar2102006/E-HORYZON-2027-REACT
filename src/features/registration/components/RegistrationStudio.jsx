@@ -1,4 +1,5 @@
 import { KEC_DEPARTMENTS } from '../../../config/eventsData';
+import { DigitalReceipt } from '../../billing/DigitalReceipt';
 import { useRegistrationForm } from '../hooks/useRegistrationForm';
 
 export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onWhatsappPreview }) {
@@ -31,6 +32,10 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
     errors,
     setErrors,
     successMessage,
+    registrationResult,
+    issuedReceipt,
+    receiptLookupError,
+    refreshLiveReceipt,
     qrRects,
     minTeam,
     minExtra,
@@ -626,14 +631,42 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
 
           <div className="reg-review">
             <div className="reg-review-row">
+              <span>Registration ID</span>
+              <strong>{registrationResult?.registrationCode || registrationResult?.registrationId || 'Preview'}</strong>
+            </div>
+            <div className="reg-review-row">
               <span>Payment status</span>
-              <strong>Preview confirmed</strong>
+              <strong>
+                {registrationResult?.mode === 'live'
+                  ? registrationResult?.paymentStatus || registrationResult?.status || 'PENDING'
+                  : 'Preview confirmed'}
+              </strong>
             </div>
             <div className="reg-review-row">
               <span>Amount</span>
               <strong>₹{totalFee}</strong>
             </div>
           </div>
+
+          {registrationResult?.mode === 'live' && !issuedReceipt && (
+            <div style={{ margin: '14px 0' }}>
+              <button type="button" className="reg-primary-btn" onClick={refreshLiveReceipt}>
+                <span>Check Payment &amp; Receipt Status</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              {receiptLookupError && <p style={{ color: '#fca5a5', marginTop: 8 }}>{receiptLookupError}</p>}
+            </div>
+          )}
+
+          {issuedReceipt?.bill && (
+            <DigitalReceipt
+              bill={issuedReceipt.bill}
+              items={issuedReceipt.items}
+              verifyUrl={issuedReceipt.verifyUrl}
+              registrationCode={registrationResult?.registrationCode}
+              email={leadEmail}
+            />
+          )}
 
           <div className="reg-invite-unlock">
             <span className="reg-invite-tag">WhatsApp group access unlocked</span>

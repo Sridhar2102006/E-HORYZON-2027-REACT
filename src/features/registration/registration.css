@@ -734,3 +734,33 @@ body.ev-pft .ev-whatsapp-note {
 .reg-stepper-controls button:hover:not(:disabled){border-color:#f5cc66;background:#2b1f0f}
 .reg-stepper-controls button:disabled{opacity:.4;cursor:not-allowed}
 .reg-stepper-controls strong{min-width:86px;text-align:center;font-size:13.5px;color:#fff6e5}
+
+/* Talentia Segment-Gated Split-Fill Registration Reveal */
+.talentia-reg-gate{position:relative;overflow:hidden;min-height:320px;display:grid;place-items:center;text-align:center}
+.talentia-gate-seam{position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,#e9c06680 30%,#e9c06680 70%,transparent);opacity:.45;pointer-events:none}
+.talentia-gate-body{position:relative;z-index:1;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.talentia-gate-pill{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f5cc66;padding:6px 14px;border-radius:999px;border:1px solid #d7b26954;background:#1a1308}
+.talentia-gate-body h2{font-size:24px;font-weight:700;color:#fff6e5;margin:0;letter-spacing:-.025em}
+.talentia-gate-body p{margin:0;font-size:13.5px;line-height:1.6;color:#bfb29b}
+.talentia-gate-body strong{color:#f4d27d}
+
+.talentia-reg-reveal{position:relative;overflow:hidden;border-radius:20px;animation:talentiaCardReveal .52s cubic-bezier(.19,1,.25,1) both}
+.talentia-shutter{position:absolute;top:0;bottom:0;width:50%;z-index:8;pointer-events:none;background:linear-gradient(180deg,#120e08,#090704)}
+.talentia-shutter-left{left:0;border-right:1px solid #f5cc6666;animation:talentiaShutterLeft .62s cubic-bezier(.19,1,.25,1) forwards}
+.talentia-shutter-right{right:0;border-left:1px solid #f5cc6666;animation:talentiaShutterRight .62s cubic-bezier(.19,1,.25,1) forwards}
+.talentia-split-seam{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);z-index:9;pointer-events:none;background:linear-gradient(180deg,transparent,#ffe08a 45%,transparent);box-shadow:0 0 18px #f5cc66;animation:talentiaSeamFade .62s ease forwards}
+
+.talentia-selected-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:linear-gradient(90deg,#1e160a,#120d06);border:1px solid #d7b2694f;border-bottom:0;border-radius:20px 20px 0 0}
+.talentia-selected-bar span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#bfa676}
+.talentia-selected-bar strong{font-size:13.5px;color:#f5cc66}
+.talentia-reg-reveal .reg-card{border-radius:0 0 20px 20px}
+
+@keyframes talentiaCardReveal{from{opacity:.4;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes talentiaShutterLeft{0%{transform:translateX(0)}100%{transform:translateX(-102%)}}
+@keyframes talentiaShutterRight{0%{transform:translateX(0)}100%{transform:translateX(102%)}}
+@keyframes talentiaSeamFade{0%{opacity:1}70%{opacity:.8}100%{opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .talentia-reg-reveal,.talentia-shutter-left,.talentia-shutter-right,.talentia-split-seam{animation:none}
+  .talentia-shutter,.talentia-split-seam{display:none}
+}

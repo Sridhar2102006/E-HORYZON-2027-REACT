@@ -1,29 +1,59 @@
-import { apiRequest } from './api';
+import { createCheckoutOrder } from './billing.service';
 
 const EVENT_MODE = import.meta.env.VITE_EVENT_MODE || 'preview';
 
 export async function submitEventRegistration(payload) {
   if (EVENT_MODE === 'preview' || !import.meta.env.VITE_API_BASE_URL) {
     return {
+      ok: true,
       mode: 'preview',
-      validated: true,
-      message: `Team "${payload.teamName}" (${payload.participationType === 'intra' ? 'Intra-College KEC' : 'Inter-College'}, ${payload.memberCount} ${payload.memberCount === 1 ? 'member' : 'members'}, ₹${payload.totalFee}) has been validated in this preview for ${payload.eventTitle}. Live registration submission will be connected on launch.`
+      registrationId: `EH27-PREVIEW-${Date.now().toString(36).toUpperCase()}`,
+      message: `${payload.lead.name} (${payload.memberCount} ${
+        payload.memberCount === 1 ? 'member' : 'members'
+      }) registered for ${payload.eventTitle} (₹${payload.totalFee} preview).`
     };
   }
 
-  const formData = new FormData();
-  formData.append('eventId', payload.eventId);
-  formData.append('participationType', payload.participationType);
-  formData.append('teamName', payload.teamName);
-  formData.append('lead', JSON.stringify(payload.lead));
-  formData.append('members', JSON.stringify(payload.members));
-  if (payload.selectedTheme) {
-    formData.append('selectedTheme', payload.selectedTheme);
-  }
-  payload.paymentFiles.forEach((file) => formData.append('paymentProof', file));
+  const allMembers = [
+    {
+      name: payload.lead.name,
+      email: payload.lead.email,
+      phone: payload.lead.mobile,
+      college: payload.lead.college,
+      department: payload.lead.department
+    },
+    ...(payload.members || []).map((m) => ({
+      name: m.name,
+      email: m.email,
+      phone: m.mobile,
+      college: payload.lead.college,
+      department: payload.lead.department
+    }))
+  ];
 
-  return apiRequest('/registrations', {
-    method: 'POST',
-    body: formData
+  const order = await createCheckoutOrder({
+    eventId: payload.eventId,
+    participationType: payload.participationType === 'inter' ? 'inter-college' : 'intra-college',
+    leaderName: payload.lead.name,
+    leaderEmail: payload.lead.email,
+    leaderPhone: payload.lead.mobile,
+    collegeName: payload.lead.college,
+    department: payload.lead.department,
+    yearOfStudy: payload.lead.year,
+    teamName: payload.teamName || null,
+    segmentId: payload.selectedTheme || null,
+    members: allMembers,
+    paymentMethod: payload.paymentMethod || 'STATIC_UPI'
   });
+
+  return {
+    ok: true,
+    mode: 'live',
+    registrationId: order.registrationCode,
+    registrationCode: order.registrationCode,
+    paymentId: order.paymentId,
+    totalPaise: order.totalPaise,
+    paymentStatus: order.paymentStatus,
+    message: `Order ${order.registrationCode} created for ${order.eventTitle}. Pending payment verification.`
+  };
 }

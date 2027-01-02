@@ -27,6 +27,15 @@ const PitchForTomorrowPage = lazy(() =>
     default: m.PitchForTomorrowPage
   }))
 );
+const VerifyReceiptPage = lazy(() =>
+  import('../features/billing/VerifyReceiptPage').then((m) => ({ default: m.VerifyReceiptPage }))
+);
+const AdminBillingPage = lazy(() =>
+  import('../features/billing/AdminBillingPage').then((m) => ({ default: m.AdminBillingPage }))
+);
+const CoordinatorVerifyPage = lazy(() =>
+  import('../features/billing/CoordinatorVerifyPage').then((m) => ({ default: m.CoordinatorVerifyPage }))
+);
 
 // FabEX individual events
 const MechArenaPage = lazy(() =>
@@ -142,6 +151,9 @@ export const routes = [
   { path: '/thirai-trivia', element: <ThiraiTriviaPage /> },
   { path: '/thirai-trivia/register', element: <ThiraiTriviaRegisterPage /> },
   { path: '/udyami-bazzar', element: <UdyamiBazaarPage /> },
+  { path: '/verify/:token', element: <VerifyReceiptPage /> },
+  { path: '/admin/billing', element: <AdminBillingPage /> },
+  { path: '/coordinator/verify', element: <CoordinatorVerifyPage /> },
 
   // Legacy .html & query-parameter compatibility routes
   { path: '/index.html', element: <Navigate to="/" replace /> },

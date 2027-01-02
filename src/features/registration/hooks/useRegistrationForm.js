@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { buildQrRects, calculateRegistrationFee } from '../../../services/payment.service';
+import { fetchPaymentStatus, fetchReceiptByNumber } from '../../../services/billing.service';
 import { submitEventRegistration } from '../../../services/registration.service';
 import { validateRegistration } from '../validation/registrationSchema';
 
@@ -25,6 +26,9 @@ export function useRegistrationForm(ev, selectedTheme) {
   const [paymentFiles, setPaymentFiles] = useState([]);
   const [errors, setErrors] = useState({});
   const [successMessage, setSuccessMessage] = useState('');
+  const [registrationResult, setRegistrationResult] = useState(null);
+  const [issuedReceipt, setIssuedReceipt] = useState(null);
+  const [receiptLookupError, setReceiptLookupError] = useState('');
 
   const qrRects = useMemo(() => buildQrRects(ev.id), [ev.id]);
   const memberCount = 1 + members.length;
@@ -35,6 +39,9 @@ export function useRegistrationForm(ev, selectedTheme) {
     setParticipationType(type);
     setErrors({});
     setSuccessMessage('');
+    setRegistrationResult(null);
+    setIssuedReceipt(null);
+    setReceiptLookupError('');
   };
 
   const addMember = () => {
@@ -131,7 +138,26 @@ export function useRegistrationForm(ev, selectedTheme) {
       totalFee,
       paymentFiles
     });
+    setRegistrationResult(res);
     setSuccessMessage(res.message);
+  };
+
+  const refreshLiveReceipt = async () => {
+    if (!registrationResult?.paymentId) return;
+    setReceiptLookupError('');
+    try {
+      const status = await fetchPaymentStatus(registrationResult.paymentId);
+      setRegistrationResult((prev) => (prev ? { ...prev, ...status } : prev));
+      if (status.publicBillNumber) {
+        const receiptData = await fetchReceiptByNumber(status.publicBillNumber, {
+          registrationCode: registrationResult.registrationCode,
+          email: leadEmail.trim().toLowerCase()
+        });
+        setIssuedReceipt(receiptData);
+      }
+    } catch (err) {
+      setReceiptLookupError(err?.message || 'Unable to fetch payment status.');
+    }
   };
 
   const handleReset = () => {
@@ -149,6 +175,9 @@ export function useRegistrationForm(ev, selectedTheme) {
     setPaymentFiles([]);
     setErrors({});
     setSuccessMessage('');
+    setRegistrationResult(null);
+    setIssuedReceipt(null);
+    setReceiptLookupError('');
   };
 
   return {
@@ -180,6 +209,10 @@ export function useRegistrationForm(ev, selectedTheme) {
     errors,
     setErrors,
     successMessage,
+    registrationResult,
+    issuedReceipt,
+    receiptLookupError,
+    refreshLiveReceipt,
     qrRects,
     minTeam,
     minExtra,

@@ -1,0 +1,278 @@
+/* E-HORYZON 2K27 — Secure Digital Billing & Verification Styles */
+.eh-billing-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, rgba(212, 162, 76, 0.08), transparent 45%), #070708;
+  color: #f4efe6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding: 28px 20px 64px;
+}
+
+.eh-billing-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.eh-billing-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(212, 162, 76, 0.22);
+  margin-bottom: 28px;
+}
+
+.eh-billing-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eh-billing-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4a24c;
+  font-weight: 600;
+}
+
+.eh-billing-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  font-weight: 700;
+  color: #f8f5ef;
+}
+
+.eh-billing-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.eh-btn,
+.eh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.eh-btn {
+  border: 1px solid #e6be6c;
+  background: linear-gradient(135deg, #f3d078, #c99235);
+  color: #0b0b0c;
+}
+
+.eh-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.eh-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.eh-btn-outline {
+  border: 1px solid rgba(212, 162, 76, 0.35);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f3e4c3;
+}
+
+.eh-btn-outline:hover {
+  border-color: #d4a24c;
+  background: rgba(212, 162, 76, 0.1);
+}
+
+.eh-panel {
+  background: rgba(16, 15, 13, 0.92);
+  border: 1px solid rgba(212, 162, 76, 0.24);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.eh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.eh-kpi-card {
+  background: rgba(24, 21, 16, 0.85);
+  border: 1px solid rgba(212, 162, 76, 0.22);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.eh-kpi-label {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b7ad9a;
+  margin-bottom: 8px;
+}
+
+.eh-kpi-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #f3d078;
+}
+
+.eh-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.eh-input,
+.eh-select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0d0c0a;
+  border: 1px solid rgba(212, 162, 76, 0.28);
+  border-radius: 10px;
+  color: #f5f0e6;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.eh-input:focus,
+.eh-select:focus {
+  outline: none;
+  border-color: #f3d078;
+}
+
+.eh-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.eh-badge--ok {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+.eh-badge--warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.eh-badge--danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.eh-table-wrap {
+  overflow-x: auto;
+}
+
+.eh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.eh-table th,
+.eh-table td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eh-table th {
+  color: #d4a24c;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Digital Receipt Card */
+.eh-receipt-card {
+  background: #100f0d;
+  border: 1px solid rgba(212, 162, 76, 0.45);
+  border-radius: 18px;
+  padding: 26px;
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: #f6f1e7;
+}
+
+.eh-receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(212, 162, 76, 0.25);
+}
+
+.eh-receipt-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.eh-receipt-meta-item small {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a99f8d;
+  margin-bottom: 4px;
+}
+
+.eh-receipt-meta-item strong {
+  font-size: 0.92rem;
+  color: #f7f3eb;
+}
+
+.eh-receipt-qr-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(212, 162, 76, 0.35);
+}
+
+@media print {
+  .eh-no-print {
+    display: none !important;
+  }
+  .eh-billing-shell,
+  .eh-receipt-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #222222 !important;
+    box-shadow: none !important;
+  }
+  .eh-receipt-meta-item small {
+    color: #444444 !important;
+  }
+  .eh-receipt-meta-item strong {
+    color: #000000 !important;
+  }
+}
