@@ -9,9 +9,9 @@ This codebase uses a **feature-based modular architecture** on top of **React 19
 | Folder | Responsibility |
 | --- | --- |
 | `src/app/` | Root `BrowserRouter`, hash/scroll restoration (`ScrollManager`), `Suspense` boundary, and lazy-loaded route table (`routes.jsx`). |
-| `src/config/` | Single source of truth for all 17 event definitions (`EHORYZON_EVENTS`), hero art (`EVENT_ART`), KEC departments (`KEC_DEPARTMENTS`), and route slugs (`EVENT_ROUTE_MAP`). |
+| `src/config/` | Single source of truth for all 18 event definitions (`EHORYZON_EVENTS`), hero art (`EVENT_ART`), KEC departments (`KEC_DEPARTMENTS`), and route slugs (`EVENT_ROUTE_MAP`). |
 | `src/services/` | Backend communication boundary (`registrationService.js`), isolated from UI components for clean integration with Node.js + Express + PostgreSQL. |
-| `src/features/` | Domain-specific pages (`home`, `schedule`, `about`, `fabex`, `technopreneur`, `talentia`, `thirai-trivia`, `udyami-bazaar`, `flagship/pitch-for-tomorrow`, `registration`). |
+| `src/features/` | Domain-specific pages (`home`, `schedule`, `about`, `fabex`, `technopreneur`, `talentia`, `workshops`, `thirai-trivia`, `udyami-bazaar`, `flagship/pitch-for-tomorrow`, `registration`). |
 | `src/shared/animations/` | Imperative canvas/WebGL components (`ParticleBackground.jsx`, `PitchTrophy3D.jsx`) wrapped safely in `useEffect` with full unmount cleanup. |
 | `src/shared/components/` | Reusable UI (`ArenaNav`, `BentoCarousel`, `CategorySwitcher`, `DetailsDialog`, `Footer`). |
 | `src/shared/hooks/` | `useDocumentTitle`, `useBodyClass` (applies page-specific body classes cleanly on mount/unmount), and `useScrollReveal`. |
@@ -28,7 +28,8 @@ Every route is lazy-loaded via `React.lazy()` for fast initial page loads:
 - `/flagship/pitch-for-tomorrow` — Flagship Pitch For Tomorrow page
 - `/fabex` & `/fabex/:slug` — FabEX arena + 6 individual event pages
 - `/technopreneur` & `/technopreneur/:slug` — Technopreneur arena + 4 individual event pages
-- `/talentia` & `/talentia/:slug` — Talentia workshops + 5 individual workshop pages
+- `/talentia` — TALENTIA – Cultural Fest (Intra-College event & tiered registration)
+- `/workshops` & `/workshops/:slug` — Workshops arena + 5 individual workshop pages (with legacy `/talentia/:slug` redirects)
 - `/thirai-trivia` & `/thirai-trivia/register` — Cinema showcase & intra-college registration
 - `/udyami-bazzar` — Campus marketplace & stall zones
 

@@ -35,10 +35,16 @@ const DETAILS_MAP = {
     'Individual event titles, rules, fees and registration details are awaiting confirmation.'
   ],
   workshops: [
-    'Workshops · 5 Workshops',
-    'Talentia',
-    'Features 5 hands-on workshops built for practical learning and specialist sessions.',
+    'Workshops · 5 Sessions',
+    'Workshops',
+    'Features 5 hands-on founder workshops built for practical learning and specialist sessions.',
     'Workshop topics, trainers, dates and capacity are awaiting confirmation.'
+  ],
+  talentia: [
+    'Cultural Fest · Intra College Only',
+    'TALENTIA – Cultural Fest',
+    'A vibrant KEC cultural celebration featuring Singing (Day 1), Dance (Day 2) and Open Talent Showcase (Day 3) at Maharaja Auditorium.',
+    'Intra-college only · ₹6,000 per prize set · Up to 15 members per group.'
   ],
   movies: [
     'Movies · Special Event',
@@ -100,13 +106,23 @@ const ARENA_ITEMS = [
     desc: '4 entrepreneurship events for business thinking, pitching and strategy.'
   },
   {
+    key: 'talentia',
+    cls: 'talentia',
+    tab: 'Cultural Fest',
+    tag: 'Cultural Fest',
+    count: 'Intra-KEC',
+    title: 'Talentia',
+    route: '/talentia',
+    desc: 'Singing, Dance & Open Talent Showcase at Maharaja Auditorium (KEC Students Only).'
+  },
+  {
     key: 'workshops',
     cls: 'workshops',
     tab: 'Workshops',
     tag: 'Workshops',
     count: '5 Workshops',
-    title: 'Talentia',
-    route: '/talentia',
+    title: 'Workshops',
+    route: '/workshops',
     desc: '5 hands-on workshops to turn knowledge into practical capability.'
   },
   {
@@ -646,7 +662,8 @@ export function HomePage() {
                 ←
               </button>
               <span className="arena-position">
-                <strong id="arena-current">{String(arenaActive + 1).padStart(2, '0')}</strong> / 04
+                <strong id="arena-current">{String(arenaActive + 1).padStart(2, '0')}</strong> /{' '}
+                {String(ARENA_ITEMS.length).padStart(2, '0')}
               </span>
               <button
                 type="button"

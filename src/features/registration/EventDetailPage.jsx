@@ -18,11 +18,18 @@ const PFT_THEMES = [
   ['Open Innovation', 'Bold ideas beyond conventional tracks', '✧']
 ];
 
+const TALENTIA_SEGMENTS = [
+  ['Day 1 · Singing', 'Solo (₹100) · Duet (₹200) · Group up to 5 (₹250)', '♪'],
+  ['Day 2 · Dance', 'Solo (₹100) · Duo (₹200) · Group up to 5 (₹250)', '✦'],
+  ['Day 3 · Open Talent Showcase', 'Individual (₹100) · Team up to 5 (₹250) · +₹50/extra up to 15', '✧']
+];
+
 const GLYPHS = ['✦', '✳', '◇', '✚', '✧'];
 
 export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false }) {
   const ev = EHORYZON_EVENTS[eventId] || EHORYZON_EVENTS['mech-arena'];
   const isEditorial = ev.id !== 'thirai-trivia';
+  const isTalentia = ev.id === 'talentia';
   const art = EVENT_ART[ev.id] || '/assets/lion-magnate.png';
   const isSvgArt = art.endsWith('.svg');
 
@@ -42,12 +49,15 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
   const lastWord = words.pop();
   const prefixWords = words.join(' ');
 
-  const feeLabel = ev.feeType === 'team' ? `₹${ev.fee} / team` : `₹${ev.fee} / member`;
+  const feeLabel =
+    ev.feeType === 'tiered' ? '₹100 – ₹750 (tiered)' : ev.feeType === 'team' ? `₹${ev.fee} / team` : `₹${ev.fee} / member`;
   const isWorkshop = /workshop/i.test(ev.category);
 
   const highlightItems = isDedicatedPft
     ? PFT_THEMES
-    : ev.guidelines.slice(0, 5).map((g, i) => {
+    : isTalentia
+      ? TALENTIA_SEGMENTS
+      : ev.guidelines.slice(0, 5).map((g, i) => {
         const parts = g.split(/:\s*/);
         return parts.length > 1
           ? [parts[0], parts.slice(1).join(': '), GLYPHS[i % GLYPHS.length]]
@@ -220,6 +230,10 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
                     <>
                       Choose your <em>arena.</em>
                     </>
+                  ) : isTalentia ? (
+                    <>
+                      Choose your <em>segment.</em>
+                    </>
                   ) : isWorkshop ? (
                     <>
                       Session <em>highlights.</em>
@@ -231,8 +245,8 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
                   )}
                 </h2>
 
-                {isDedicatedPft ? (
-                  <div className="pft-themes" role="group" aria-label="Innovation themes">
+                {isDedicatedPft || isTalentia ? (
+                  <div className="pft-themes" role="group" aria-label={isTalentia ? 'Talentia segments' : 'Innovation themes'}>
                     {highlightItems.map(([title, desc, glyph]) => {
                       const isSelected = selectedTheme === title;
                       return (
@@ -310,7 +324,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
               </span>
             </div>
 
-            <div className="ev-whatsapp-row ev-whatsapp-locked">
+            {/* <div className="ev-whatsapp-row ev-whatsapp-locked">
               <div className="ev-whatsapp-lock-copy">
                 <span className="reg-lock-icon" aria-hidden="true" />
                 <p className="ev-whatsapp-note">
@@ -320,7 +334,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
               <a className="ev-whatsapp-unlock-link" href="#registration">
                 Register to unlock ↓
               </a>
-            </div>
+            </div> */}
           </section>
 
           <RegistrationStudio

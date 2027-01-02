@@ -16,6 +16,9 @@ export function ArenaNav({ active, backTo = '/#events', showBazaar = false }) {
         <Link to="/talentia" className={active === 'talentia' ? 'active' : undefined}>
           Talentia
         </Link>
+        <Link to="/workshops" className={active === 'workshops' ? 'active' : undefined}>
+          Workshops
+        </Link>
         <Link to="/thirai-trivia" className={active === 'thirai-trivia' ? 'active' : undefined}>
           Thirai Trivia
         </Link>

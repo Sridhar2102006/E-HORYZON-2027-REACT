@@ -7,11 +7,12 @@ The original `E-HORYZON-2K27/` project remained **100% untouched** throughout mi
 ### Audited Original Inventory
 - **10 HTML Pages:** `index.html`, `schedule.html`, `about.html`, `fabex.html`, `technopreneur.html`, `talentia.html`, `thirai-trivia.html`, `udyami-bazzar.html`, `pitch-for-tomorrow.html`, `event.html`.
 - **10 Stylesheets:** `style.css`, `arena.css`, `schedule.css`, `about.css`, `categories.css`, `fabex.css`, `thirai-trivia.css`, `udyami-bazzar.css`, `event.css`, `pitch-for-tomorrow.css`.
-- **17 Individual Events / Workshops:**
+- **18 Individual Events / Workshops (Updated Post-Migration):**
   - **Flagship (1):** `pitch-for-tomorrow`
-  - **FabEX (6):** `mech-arena`, `electrical-odyssey`, `game-a-thon`, `webify`, `buildscape`, `master-chef-mania`
+  - **FabEX (6):** `mech-arena`, `electrical-odyssey`, `prompt-war` *(replaced `game-a-thon`)*, `webify`, `buildscape`, `master-chef-mania`
   - **Technopreneur (4):** `ipl-auction`, `stocks-and-shares`, `b-plan`, `frame-360`
-  - **Talentia (5):** `product-market-fit`, `business-market-fit`, `rising-capital`, `ipr-management`, `startup-legal`
+  - **Talentia (1):** `talentia` *(Cultural Fest — Singing, Dance, Open Talent Showcase; separated from Workshops)*
+  - **Workshops (5):** `product-market-fit`, `business-market-fit`, `rising-capital`, `ipr-management`, `startup-legal` *(moved to `src/features/workshops/sessions/`)*
   - **Movies (1):** `thirai-trivia`
   - **Campus Marketplace:** `udyami-bazzar` (4 zones)
 - **3D & Canvas Animations:** WebGL + 2D Canvas hero (`scene.js`), Three.js GLB Trophy viewer (`pitch-trophy-3d.js` + `E-HORYZON-Gold-Trophy.glb`), Circular Pitch particles, Orbiting SVG Arena nodes, 3D Bento Carousel (`fabex.js`), and 5-poster Thirai Trivia reel (`thirai-trivia.js`).

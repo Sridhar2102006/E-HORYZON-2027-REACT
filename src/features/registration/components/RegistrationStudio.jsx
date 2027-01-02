@@ -46,13 +46,22 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
     handleReset
   } = useRegistrationForm(ev, selectedTheme);
 
-  const feeUnitLabel = ev.feeType === 'team' ? 'per team' : 'per member';
-  const feeCalcLabel =
-    ev.feeType === 'team'
+  const isTiered = ev.feeType === 'tiered';
+  const feeUnitLabel = isTiered ? 'tiered by format' : ev.feeType === 'team' ? 'per team' : 'per member';
+  const feeCalcLabel = isTiered
+    ? memberCount <= 1
+      ? 'Solo / Individual (1 member)'
+      : memberCount === 2
+        ? 'Duet / Duo (2 members)'
+        : memberCount <= 5
+          ? `Group / Team (${memberCount} members · up to 5)`
+          : `Group / Team (${memberCount} members: ₹250 + ${memberCount - 5} × ₹50)`
+    : ev.feeType === 'team'
       ? `Flat team fee (${memberCount} ${memberCount === 1 ? 'member' : 'members'})`
       : `${memberCount} ${memberCount === 1 ? 'member' : 'members'} × ₹${ev.fee}`;
   const isConfirmed = Boolean(successMessage);
   const teamChoices = Array.from({ length: ev.maxTeam }, (_, i) => i + 1);
+  const tieredTier = memberCount <= 1 ? 'solo' : memberCount === 2 ? 'duo' : memberCount <= 5 ? 'group5' : 'group15';
 
   return (
     <section className="reg-card" id="registration" aria-labelledby="reg-heading">
@@ -66,7 +75,7 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
           </p>
         </div>
         <div className="reg-price" id="reg-fee-badge">
-          <strong>₹{ev.fee}</strong>
+          <strong>{isTiered ? '₹100+' : `₹${ev.fee}`}</strong>
           <small>{feeUnitLabel}</small>
         </div>
       </div>
@@ -126,7 +135,7 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
             </label>
           </fieldset>
 
-          {ev.maxTeam > 1 && (
+          {ev.maxTeam > 1 && !isTiered && (
             <fieldset className="reg-fieldset">
               <legend className="reg-legend">Team size</legend>
               <div className="reg-segment" role="group" aria-label="Select team size">
@@ -143,6 +152,44 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
                   </label>
                 ))}
               </div>
+            </fieldset>
+          )}
+
+          {isTiered && (
+            <fieldset className="reg-fieldset">
+              <legend className="reg-legend">Performance format &amp; team size (max {ev.maxTeam})</legend>
+              <div className="reg-segment" role="group" aria-label="Select performance format">
+                <label>
+                  <input type="radio" name="talentiaTier" checked={tieredTier === 'solo'} onChange={() => setTeamSize(1)} />
+                  <span>Solo (₹100)</span>
+                </label>
+                <label>
+                  <input type="radio" name="talentiaTier" checked={tieredTier === 'duo'} onChange={() => setTeamSize(2)} />
+                  <span>Duet / Duo (₹200)</span>
+                </label>
+                <label>
+                  <input type="radio" name="talentiaTier" checked={tieredTier === 'group5'} onChange={() => setTeamSize(Math.min(5, Math.max(3, memberCount)))} />
+                  <span>Group 3–5 (₹250)</span>
+                </label>
+                <label>
+                  <input type="radio" name="talentiaTier" checked={tieredTier === 'group15'} onChange={() => setTeamSize(Math.max(6, memberCount))} />
+                  <span>Group 6–15 (+₹50/extra)</span>
+                </label>
+              </div>
+              {memberCount >= 3 && (
+                <div className="reg-stepper">
+                  <span>Exact team size</span>
+                  <div className="reg-stepper-controls">
+                    <button type="button" onClick={() => setTeamSize(Math.max(3, memberCount - 1))} disabled={memberCount <= 3}>
+                      −
+                    </button>
+                    <strong>{memberCount} members</strong>
+                    <button type="button" onClick={() => setTeamSize(Math.min(ev.maxTeam, memberCount + 1))} disabled={memberCount >= ev.maxTeam}>
+                      +
+                    </button>
+                  </div>
+                </div>
+              )}
             </fieldset>
           )}
 

@@ -27,5 +27,11 @@ export function buildQrRects(seedKey) {
 }
 
 export function calculateRegistrationFee(event, memberCount) {
+  if (event.feeType === 'tiered') {
+    if (memberCount <= 1) return 100;
+    if (memberCount === 2) return 200;
+    if (memberCount <= 5) return 250;
+    return 250 + (memberCount - 5) * 50;
+  }
   return event.feeType === 'team' ? event.fee : event.fee * memberCount;
 }

@@ -10,6 +10,9 @@ const TechnopreneurPage = lazy(() =>
   import('../features/technopreneur/TechnopreneurPage').then((m) => ({ default: m.TechnopreneurPage }))
 );
 const TalentiaPage = lazy(() => import('../features/talentia/TalentiaPage').then((m) => ({ default: m.TalentiaPage })));
+const WorkshopsPage = lazy(() =>
+  import('../features/workshops/WorkshopsPage').then((m) => ({ default: m.WorkshopsPage }))
+);
 const ThiraiTriviaPage = lazy(() =>
   import('../features/thirai-trivia/ThiraiTriviaPage').then((m) => ({ default: m.ThiraiTriviaPage }))
 );
@@ -67,27 +70,27 @@ const Frame360Page = lazy(() =>
 
 // Talentia individual workshops
 const ProductMarketFitPage = lazy(() =>
-  import('../features/talentia/workshops/product-market-fit/ProductMarketFitPage').then((m) => ({
+  import('../features/workshops/sessions/product-market-fit/ProductMarketFitPage').then((m) => ({
     default: m.ProductMarketFitPage
   }))
 );
 const BusinessMarketFitPage = lazy(() =>
-  import('../features/talentia/workshops/business-market-fit/BusinessMarketFitPage').then((m) => ({
+  import('../features/workshops/sessions/business-market-fit/BusinessMarketFitPage').then((m) => ({
     default: m.BusinessMarketFitPage
   }))
 );
 const RisingCapitalPage = lazy(() =>
-  import('../features/talentia/workshops/rising-capital/RisingCapitalPage').then((m) => ({
+  import('../features/workshops/sessions/rising-capital/RisingCapitalPage').then((m) => ({
     default: m.RisingCapitalPage
   }))
 );
 const IprManagementPage = lazy(() =>
-  import('../features/talentia/workshops/ipr-management/IprManagementPage').then((m) => ({
+  import('../features/workshops/sessions/ipr-management/IprManagementPage').then((m) => ({
     default: m.IprManagementPage
   }))
 );
 const StartupLegalPage = lazy(() =>
-  import('../features/talentia/workshops/startup-legal/StartupLegalPage').then((m) => ({
+  import('../features/workshops/sessions/startup-legal/StartupLegalPage').then((m) => ({
     default: m.StartupLegalPage
   }))
 );
@@ -120,11 +123,19 @@ export const routes = [
   { path: '/technopreneur/frame-360', element: <Frame360Page /> },
 
   { path: '/talentia', element: <TalentiaPage /> },
-  { path: '/talentia/product-market-fit', element: <ProductMarketFitPage /> },
-  { path: '/talentia/business-market-fit', element: <BusinessMarketFitPage /> },
-  { path: '/talentia/rising-capital', element: <RisingCapitalPage /> },
-  { path: '/talentia/ipr-management', element: <IprManagementPage /> },
-  { path: '/talentia/startup-legal', element: <StartupLegalPage /> },
+
+  { path: '/workshops', element: <WorkshopsPage /> },
+  { path: '/workshops/product-market-fit', element: <ProductMarketFitPage /> },
+  { path: '/workshops/business-market-fit', element: <BusinessMarketFitPage /> },
+  { path: '/workshops/rising-capital', element: <RisingCapitalPage /> },
+  { path: '/workshops/ipr-management', element: <IprManagementPage /> },
+  { path: '/workshops/startup-legal', element: <StartupLegalPage /> },
+
+  { path: '/talentia/product-market-fit', element: <Navigate to="/workshops/product-market-fit" replace /> },
+  { path: '/talentia/business-market-fit', element: <Navigate to="/workshops/business-market-fit" replace /> },
+  { path: '/talentia/rising-capital', element: <Navigate to="/workshops/rising-capital" replace /> },
+  { path: '/talentia/ipr-management', element: <Navigate to="/workshops/ipr-management" replace /> },
+  { path: '/talentia/startup-legal', element: <Navigate to="/workshops/startup-legal" replace /> },
 
   { path: '/thirai-trivia', element: <ThiraiTriviaPage /> },
   { path: '/thirai-trivia/register', element: <ThiraiTriviaRegisterPage /> },

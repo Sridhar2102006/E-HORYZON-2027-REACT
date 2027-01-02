@@ -38,6 +38,7 @@
 .arena-card.is-active .arena-art{transform:translate(-50%,-50%) scale(1.1);filter:brightness(1.03) saturate(1.04)}
 .arena-card.business .arena-art{background-position:100% 0}
 .arena-card.workshops .arena-art{background-position:0 100%}
+.arena-card.talentia .arena-art{background-image:url(/assets/talentia-cultural.jpg);background-size:cover;background-position:74% 18%}
 .arena-card.movies .arena-art{background-image:url(/assets/movies-art.jpg);background-size:cover;background-position:center}
 .arena-card.shops .arena-art{background-image:url(/assets/shops-art.jpg);background-size:cover;background-position:center}
 .arena-wash{position:absolute;inset:0;background:linear-gradient(180deg,#0001 10%,transparent 29%,#09070540 48%,#080604bd 68%,#080604 100%);z-index:-1}

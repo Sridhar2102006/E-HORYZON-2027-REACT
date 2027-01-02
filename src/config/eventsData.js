@@ -362,12 +362,12 @@ export const EHORYZON_EVENTS = {
     }
   },
 
-  // ── TALENTIA (5 Workshops) ─────────────────────────────────────────────────
+  // ── WORKSHOPS (5 Workshops) ────────────────────────────────────────────────
   'product-market-fit': {
     id: 'product-market-fit',
-    category: 'Talentia · Workshop',
-    backUrl: '/talentia',
-    backLabel: 'Talentia',
+    category: 'Workshops · Founder Track',
+    backUrl: '/workshops',
+    backLabel: 'Workshops',
     title: 'Product-Market Fit',
     tagline: 'Hands-on workshop on customer discovery, MVP testing and demand validation.',
     paragraphs: [
@@ -393,9 +393,9 @@ export const EHORYZON_EVENTS = {
   },
   'business-market-fit': {
     id: 'business-market-fit',
-    category: 'Talentia · Workshop',
-    backUrl: '/talentia',
-    backLabel: 'Talentia',
+    category: 'Workshops · Founder Track',
+    backUrl: '/workshops',
+    backLabel: 'Workshops',
     title: 'Business Market Fit',
     tagline: 'Build repeatable revenue engines, pricing models and go-to-market strategy.',
     paragraphs: [
@@ -421,9 +421,9 @@ export const EHORYZON_EVENTS = {
   },
   'rising-capital': {
     id: 'rising-capital',
-    category: 'Talentia · Workshop',
-    backUrl: '/talentia',
-    backLabel: 'Talentia',
+    category: 'Workshops · Founder Track',
+    backUrl: '/workshops',
+    backLabel: 'Workshops',
     title: 'Rising Capital and Finance Management',
     tagline: 'Fundraising stages, equity basics, grants and smart startup financial discipline.',
     paragraphs: [
@@ -449,9 +449,9 @@ export const EHORYZON_EVENTS = {
   },
   'ipr-management': {
     id: 'ipr-management',
-    category: 'Talentia · Workshop',
-    backUrl: '/talentia',
-    backLabel: 'Talentia',
+    category: 'Workshops · Founder Track',
+    backUrl: '/workshops',
+    backLabel: 'Workshops',
     title: 'IPR & IP Management',
     tagline: 'Patents, copyrights, trademarks and protecting your innovations.',
     paragraphs: [
@@ -477,9 +477,9 @@ export const EHORYZON_EVENTS = {
   },
   'startup-legal': {
     id: 'startup-legal',
-    category: 'Talentia · Workshop',
-    backUrl: '/talentia',
-    backLabel: 'Talentia',
+    category: 'Workshops · Founder Track',
+    backUrl: '/workshops',
+    backLabel: 'Workshops',
     title: 'Startup Legal & Ethical Steps',
     tagline: 'Entity registration, co-founder agreements, compliance and ethical leadership.',
     paragraphs: [
@@ -501,6 +501,38 @@ export const EHORYZON_EVENTS = {
       'Interactive Q&A covering student startup incorporation and compliance.',
       'Participation certificates will be provided.',
       'Official 2027 dates and hall details will be announced soon.'
+    ]
+  },
+
+  // ── TALENTIA (Cultural Fest · Intra College Only) ───────────────────────────
+  'talentia': {
+    id: 'talentia',
+    category: 'Cultural Fest · Intra College Only',
+    backUrl: '/#events',
+    backLabel: 'Arenas',
+    title: 'TALENTIA – Cultural Fest',
+    tagline: 'Competitive and showcase-based performances in Singing, Dance and Open Talent.',
+    paragraphs: [
+      'TALENTIA – Cultural Fest is a cultural celebration featuring competitive and showcase-based performances in singing, dance and other talents, encouraging student participation, creativity and artistic expression.',
+      'Day 1 – Singing (Solo, Duet, Group) · Day 2 – Dance (Solo, Duo, Group) · Day 3 – Open Talent Showcase (Individual, Team for instrumental, bands, beatboxing, mimicry and creative stage performances, subject to sufficient registrations).',
+      'Intra-college participation exclusively for KEC students at Maharaja Auditorium, KEC (Open-Air Stage / Indoor Stage subject to availability and approval).'
+    ],
+    date: 'Flexible · 2027 Dates TBA',
+    venue: 'Maharaja Auditorium, KEC (Open-Air / Indoor Stage)',
+    fee: 100,
+    feeType: 'tiered',
+    maxTeam: 15,
+    intraOnly: true,
+    coordinators: [
+      { name: 'Coordinator 1', phone: 'Contact TBA' },
+      { name: 'Coordinator 2', phone: 'Contact TBA' }
+    ],
+    guidelines: [
+      'Participation type: Intra-college participation — exclusively for KEC students.',
+      'Segments: Day 1 Singing (Solo, Duet, Group), Day 2 Dance (Solo, Duo, Group), Day 3 Open Talent Showcase (Individual, Team — conditional on registrations).',
+      'Fee structure: Solo / Individual ₹100 · Duet / Duo ₹200 · Group / Team (up to 5 members) ₹250 · +₹50 for each additional member beyond 5 (max 15 members).',
+      'Prize pool: ₹6,000 per prize set (First: ₹2,500 · Second: ₹2,000 · Third: ₹1,500) + participation certificates for eligible participants.',
+      'Judging: Internal faculty members with relevant musical, dance or performing-arts expertise.'
     ]
   },
 
@@ -581,6 +613,7 @@ export const EVENT_ART = {
   'rising-capital': '/assets/talentia-capital.svg',
   'ipr-management': '/assets/talentia-ipr.svg',
   'startup-legal': '/assets/talentia-legal.svg',
+  'talentia': '/assets/talentia-cultural.jpg',
   'thirai-trivia': '/assets/thirai-cinema-hero.jpg',
   'pitch-for-tomorrow': '/assets/pft-founders-hero.webp'
 };
@@ -615,11 +648,12 @@ export const EVENT_ROUTE_MAP = {
   'stocks-and-shares': '/technopreneur/stocks-and-shares',
   'b-plan': '/technopreneur/b-plan',
   'frame-360': '/technopreneur/frame-360',
-  'product-market-fit': '/talentia/product-market-fit',
-  'business-market-fit': '/talentia/business-market-fit',
-  'rising-capital': '/talentia/rising-capital',
-  'ipr-management': '/talentia/ipr-management',
-  'startup-legal': '/talentia/startup-legal',
+  'product-market-fit': '/workshops/product-market-fit',
+  'business-market-fit': '/workshops/business-market-fit',
+  'rising-capital': '/workshops/rising-capital',
+  'ipr-management': '/workshops/ipr-management',
+  'startup-legal': '/workshops/startup-legal',
+  'talentia': '/talentia',
   'thirai-trivia': '/thirai-trivia/register'
 };
 

@@ -725,3 +725,12 @@ body.ev-pft .ev-whatsapp-note {
 @media(max-width:600px){
   .ev-rule{grid-template-columns:1fr;gap:4px;padding:14px 0}
 }
+
+/* Tiered team-size stepper (Talentia) */
+.reg-stepper{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid #d7b26938;background:#120e09}
+.reg-stepper > span{font-size:13px;font-weight:600;color:#cbbda4}
+.reg-stepper-controls{display:flex;align-items:center;gap:12px}
+.reg-stepper-controls button{width:32px;height:32px;border-radius:8px;border:1px solid #d7b26952;background:#1d150a;color:#f5cc66;font-size:16px;font-weight:700;display:grid;place-items:center;transition:border-color .18s,background .18s,opacity .18s}
+.reg-stepper-controls button:hover:not(:disabled){border-color:#f5cc66;background:#2b1f0f}
+.reg-stepper-controls button:disabled{opacity:.4;cursor:not-allowed}
+.reg-stepper-controls strong{min-width:86px;text-align:center;font-size:13.5px;color:#fff6e5}

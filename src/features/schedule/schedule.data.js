@@ -2,7 +2,8 @@ export const SCHEDULE_GROUPS = [
   { id: 'flagship', title: 'Flagship Event', subtitle: '₹1,50,000 Prize Pool' },
   { id: 'fabex', title: 'FabEX · Technical Events', subtitle: '6 Events' },
   { id: 'technopreneur', title: 'Technopreneur · Entrepreneurship', subtitle: '4 Events' },
-  { id: 'talentia', title: 'Talentia · Workshops', subtitle: '5 Workshops' },
+  { id: 'talentia', title: 'TALENTIA – Cultural Fest', subtitle: 'Intra-College Only' },
+  { id: 'workshops', title: 'Workshops', subtitle: '5 Workshops' },
   { id: 'thirai', title: 'Thirai Trivia · Movies', subtitle: 'Intra-College Only' },
   { id: 'bazaar', title: 'Udyami Bazzar · Campus Fair', subtitle: 'Shops & Stalls' }
 ];
@@ -19,11 +20,12 @@ export const SCHEDULE_ITEMS = [
   { id: 'stocks-and-shares', group: 'technopreneur', arena: 'Technopreneur', title: 'Stocks and Shares', desc: 'Simulated equity trading, market news reaction and portfolio growth.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/technopreneur/stocks-and-shares' },
   { id: 'b-plan', group: 'technopreneur', arena: 'Technopreneur', title: 'B-Plan', desc: 'Turn a raw idea into a structured, investor-ready business blueprint.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/technopreneur/b-plan' },
   { id: 'frame-360', group: 'technopreneur', arena: 'Technopreneur', title: 'FRAME 360', desc: 'Online Instagram reel-making competition featuring E-HORYZON, KEC & IIC.', slot: 'Pre-Event & Fest Days', venue: 'Online · Instagram', url: '/technopreneur/frame-360' },
-  { id: 'product-market-fit', group: 'talentia', arena: 'Talentia Workshop', title: 'Product-Market Fit', desc: 'Customer discovery, MVP experiments and validating real demand.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/talentia/product-market-fit' },
-  { id: 'business-market-fit', group: 'talentia', arena: 'Talentia Workshop', title: 'Business Market Fit', desc: 'Pricing, revenue models, unit economics and go-to-market strategy.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/talentia/business-market-fit' },
-  { id: 'rising-capital', group: 'talentia', arena: 'Talentia Workshop', title: 'Rising Capital & Finance Management', desc: 'Fundraising stages, equity basics, grants and cash-flow discipline.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/talentia/rising-capital' },
-  { id: 'ipr-management', group: 'talentia', arena: 'Talentia Workshop', title: 'IPR & IP Management', desc: 'Patents, copyrights, trademarks and protecting startup innovations.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/talentia/ipr-management' },
-  { id: 'startup-legal', group: 'talentia', arena: 'Talentia Workshop', title: 'Startup Legal & Ethical Steps', desc: 'Entity registration, co-founder agreements, compliance and ethics.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/talentia/startup-legal' },
+  { id: 'talentia', group: 'talentia', arena: 'Cultural Fest · Intra College', title: 'TALENTIA – Cultural Fest', desc: 'Singing, Dance & Open Talent Showcase at Maharaja Auditorium (KEC Students Only).', slot: 'Flexible · 2027 TBA', venue: 'Maharaja Auditorium, KEC', url: '/talentia' },
+  { id: 'product-market-fit', group: 'workshops', arena: 'Workshops', title: 'Product-Market Fit', desc: 'Customer discovery, MVP experiments and validating real demand.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/workshops/product-market-fit' },
+  { id: 'business-market-fit', group: 'workshops', arena: 'Workshops', title: 'Business Market Fit', desc: 'Pricing, revenue models, unit economics and go-to-market strategy.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/workshops/business-market-fit' },
+  { id: 'rising-capital', group: 'workshops', arena: 'Workshops', title: 'Rising Capital & Finance Management', desc: 'Fundraising stages, equity basics, grants and cash-flow discipline.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/workshops/rising-capital' },
+  { id: 'ipr-management', group: 'workshops', arena: 'Workshops', title: 'IPR & IP Management', desc: 'Patents, copyrights, trademarks and protecting startup innovations.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/workshops/ipr-management' },
+  { id: 'startup-legal', group: 'workshops', arena: 'Workshops', title: 'Startup Legal & Ethical Steps', desc: 'Entity registration, co-founder agreements, compliance and ethics.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/workshops/startup-legal' },
   { id: 'thirai-trivia', group: 'thirai', arena: 'Movies · Intra College', title: 'Thirai Trivia (திரை-Trivia)', desc: 'Innovative Short Film & Tribute Videos showcase (KEC Students Only).', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/thirai-trivia/register' },
   { id: 'udyami-bazzar', group: 'bazaar', arena: 'Student Marketplace', title: 'Udyami Bazzar', desc: 'Live campus pop-up stalls, student ventures, food and creator booths.', slot: 'All Festival Days', venue: 'KEC Campus', url: '/udyami-bazzar' }
 ];
