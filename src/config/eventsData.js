@@ -6,12 +6,11 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'MechArena – Open Innovation and Prototype Challenge',
+    title: 'MechArena',
     tagline: 'Intra-college interdisciplinary innovation & physical prototype competition.',
     paragraphs: [
-      'MechArena encourages Kongu Engineering College students across all engineering disciplines to identify real-world problems and build original physical prototypes.',
-      'Compete across three major themes: Hardware Innovation, Internet of Things (IoT), and Hardware–Software Integration through a three-round screening process.',
-      'Top 3 shortlisted teams advance to the final prototype exhibition and jury presentation (Prize Pool: ₹10,000 — 1st: ₹5,000, 2nd: ₹3,000, 3rd: ₹2,000).'
+      'Build original physical prototypes across Hardware Innovation, IoT, and Hardware–Software Integration.',
+      'Top 3 shortlisted teams showcase their working builds to the jury for a ₹10,000 prize pool.'
     ],
     date: '2027 Date TBA',
     venue: 'Designated Exhibition Hall, KEC',
@@ -72,12 +71,11 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'Electrical Odyssey – Innovation Challenge',
+    title: 'Electrical Odyssey',
     tagline: 'Circuit Design Challenge (45 mins) & Mini Hackathon (4 hrs) — Intra-College.',
     paragraphs: [
-      'A hands-on technical competition encouraging students to demonstrate circuit design skills, creativity and hardware-based problem-solving abilities.',
-      'Round 1 – Circuit Design Challenge (45 minutes): Design required circuits for electrical and electronic problem statements under time constraints.',
-      'Round 2 – Mini Hackathon (4 hours): Shortlisted teams build and demonstrate a simple working project (Prize Pool: ₹6,000).'
+      'Test circuit design intuition and rapid hardware problem-solving across two hands-on rounds.',
+      'Advance from the 45-minute Circuit Design Challenge to a 4-hour Mini Hackathon (₹6,000 prize pool).'
     ],
     date: 'Half Day · 2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -102,12 +100,11 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'PROMPT WAR',
+    title: 'Prompt War',
     tagline: 'AI Prompt Engineering Competition — Image Replication & One-Prompt UI/UX Challenge.',
     paragraphs: [
-      'A technical competition assessing creativity, prompt engineering, visual observation and problem-solving through AI-assisted image generation and user interface design.',
-      'Round 1 – Image Replication Challenge (1 hour): Two AI-generated reference images are displayed simultaneously. Recreate both using up to 5 prompts per image (10 per team) with free-tier AI tools and max 2 accounts per team.',
-      'Round 2 – One-Prompt UI/UX Challenge (1.5 to 2 hours): Shortlisted teams generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool.'
+      'Master AI image replication and single-prompt UI/UX generation under strict prompt limits.',
+      'Three-member teams compete across two timed rounds for a ₹10,000 prize pool.'
     ],
     date: 'Half Day · 2027 Date TBA',
     venue: 'Designated Event Hall / Computer Laboratory',
@@ -133,12 +130,11 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'WebKraft - Web Application Development',
+    title: 'WebKraft',
     tagline: 'Concept to Creation & Beyond the Build — ₹27,000 Prize Pool.',
     paragraphs: [
-      'WebKraft pushes participants to think beyond conventional solutions and build web applications that address real-world needs from ideation to functional product.',
-      'Ideation Phase & Round 1 (Concept to Creation): Select one of 4 announced themes, submit a project abstract during registration, and build a functional application evaluated on innovation, UI/UX, and technical completeness.',
-      'Round 2 (Beyond the Build): Integrate an on-the-spot jury-assigned feature within the given timeframe (Prize Pool: ₹27,000 — ₹5,000 per theme winner + ₹7,000 Best Performer).'
+      'Craft functional, real-world web applications from concept to live product.',
+      'Build across four themes in Concept to Creation and adapt to a live jury twist in Beyond the Build (₹27,000 prize pool).'
     ],
     date: 'Full Day · 2027 Date TBA',
     venue: 'Seminar Halls / Designated Labs (CC)',
@@ -167,9 +163,8 @@ export const EHORYZON_EVENTS = {
     title: 'Buildscape',
     tagline: 'Civil engineering, structural thinking and sustainable infrastructure design.',
     paragraphs: [
-      'Buildscape invites aspiring civil engineers and spatial thinkers to tackle practical structural, planning and sustainability challenges.',
-      'Apply core mechanics, load-bearing intuition and smart urban layout principles to create resilient structural concepts.',
-      'Test your design against real constraints including material limits, stability and cost-effectiveness.'
+      'Design resilient civil structures and smart urban spaces under practical engineering constraints.',
+      'Present structural clarity, material efficiency, and architectural vision.'
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -197,9 +192,8 @@ export const EHORYZON_EVENTS = {
     title: 'IPL Auction',
     tagline: 'IPL History Quiz, Mini Auction & Mega Auction — 3 to 5 Members (Intra-College).',
     paragraphs: [
-      'A simulated IPL player auction competition assessing cricket knowledge, strategic bidding, budget management and team-building skills.',
-      'Round 1 – IPL History Quiz: Qualifying teams advance to the Mini Auction (Round 2) in two batches, where the top 5 teams from each batch qualify.',
-      'Round 3 – Mega Auction: 10 finalists assemble their dream squad within the prescribed virtual budget (Prize Pool: ₹10,000 — 1st: ₹5,000, 2nd: ₹3,000, 3rd: ₹2,000).'
+      'Combine cricket IQ, capital allocation, and live bidding strategy to build a winning squad.',
+      'Qualify through the IPL History Quiz into the Mini and Mega Auctions (₹10,000 prize pool).'
     ],
     date: 'Full Day · 2027 Date TBA',
     venue: 'Designated Event Hall / Computer Laboratory',
@@ -227,9 +221,8 @@ export const EHORYZON_EVENTS = {
     title: 'Stocks and Shares',
     tagline: 'Simulated equity trading, market news analysis and portfolio management.',
     paragraphs: [
-      'Stocks and Shares immerses participants in a fast-paced simulated stock exchange where every headline moves the market.',
-      'Analyze company fundamentals, read bull and bear momentum, hedge risk and execute timely buy/sell orders.',
-      'The team or trader with the highest net portfolio value and sharpest risk-adjusted strategy takes the crown.'
+      'Read market momentum, react to breaking news, and manage portfolio risk in a live equity simulation.',
+      'The sharpest risk-adjusted trading strategy takes the crown.'
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -255,9 +248,8 @@ export const EHORYZON_EVENTS = {
     title: 'Master Chef Mania',
     tagline: 'Culinary creativity, food branding and micro-enterprise pitching.',
     paragraphs: [
-      'Master Chef Mania pairs hands-on culinary craft with the entrepreneurial mindset needed to launch a standout food brand.',
-      'Prepare an innovative dish under time and ingredient constraints while factoring in costing, hygiene, plating and customer appeal.',
-      'Pitch your dish concept, pricing and target market to the judges like a true foodpreneur.'
+      'Blend culinary craft with food-brand strategy, costing, and presentation.',
+      'Prepare a standout dish and pitch your concept like a true foodpreneur.'
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -283,9 +275,8 @@ export const EHORYZON_EVENTS = {
     title: 'B-Plan',
     tagline: 'Idea, research, structure, funding and launch — pitch your startup blueprint.',
     paragraphs: [
-      'B-Plan challenges aspiring founders to transform an original concept into a structured, investor-ready business plan.',
-      'Articulate the problem statement, customer validation, revenue model, competitive moat, financial projections and go-to-market roadmap.',
-      'Defend your venture strategy during live Q&A with mentors, entrepreneurs and industry evaluators.'
+      'Turn an early-stage concept into a structured, investor-ready business blueprint.',
+      'Defend your market validation, revenue model, and financial projections before the jury.'
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -311,9 +302,8 @@ export const EHORYZON_EVENTS = {
     title: 'FRAME 360',
     tagline: 'Online non-technical reel-making competition featuring E-HORYZON, KEC & IIC.',
     paragraphs: [
-      'FRAME 360 is an online, non-technical reel-making competition. Participants can take part individually or in teams of up to three members, creating Instagram reels featuring E-HORYZON, Kongu Engineering College and the Institution’s Innovation Council (IIC).',
-      'Each participant or team must publish a minimum of two reels (no maximum limit) — at least one reel before E-HORYZON begins introducing the event, and additional reels capturing activities, highlights, campus atmosphere and memorable moments.',
-      'All reels must be posted in collaboration with the official E-HORYZON Instagram page. Total prize pool: ₹4,500 (First: ₹2,000 · Second: ₹1,500 · Third: ₹1,000).'
+      'Tell the story of E-HORYZON, KEC, and IIC through high-impact Instagram reels.',
+      'Publish at least two collaborative reels and compete for a ₹4,500 prize pool.'
     ],
     date: '2027 · Pre-Event & Fest Days',
     venue: 'Online · Instagram',
@@ -381,9 +371,8 @@ export const EHORYZON_EVENTS = {
     title: 'Product-Market Fit',
     tagline: 'Hands-on workshop on customer discovery, MVP testing and demand validation.',
     paragraphs: [
-      'Discover how successful startups bridge the gap between an exciting idea and a product that customers genuinely need and pay for.',
-      'Walk through structured customer interviews, value proposition mapping, rapid MVP experiments and retention signals.',
-      'Ideal for student builders preparing for Pitch Forge, B-Plan or early-stage product launches.'
+      'Bridge the gap between an idea and a product customers genuinely need.',
+      'Hands-on customer discovery, MVP experiments, and retention signals in a 2-hour session.'
     ],
     date: '2 Hours · 2027 Date TBA',
     venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
@@ -411,9 +400,8 @@ export const EHORYZON_EVENTS = {
     title: 'Business Market Fit',
     tagline: 'Build repeatable revenue engines, pricing models and go-to-market strategy.',
     paragraphs: [
-      'A great product still needs a viable business model. Learn how to align pricing, acquisition channels and unit economics with real market dynamics.',
-      'Explore B2B vs B2C distribution, customer acquisition cost, lifetime value and scalable revenue architecture.',
-      'Leave with a clear canvas to stress-test any student venture or startup idea.'
+      'Align pricing, distribution channels, and unit economics with real market dynamics.',
+      'Walk away with a clear, stress-tested business model canvas.'
     ],
     date: '2 Hours · 2027 Date TBA',
     venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
@@ -441,9 +429,8 @@ export const EHORYZON_EVENTS = {
     title: 'Rising Capital and Finance Management',
     tagline: 'Fundraising stages, equity basics, grants and smart startup financial discipline.',
     paragraphs: [
-      'Demystify how early-stage startups raise capital — from bootstrapping and government grants to angel rounds and venture capital.',
-      'Learn practical cash-flow planning, burn-rate tracking, cap-table fundamentals and what investors actually look for in a pitch.',
-      'Equips student founders to manage money wisely before and after raising funds.'
+      'Demystify bootstrapping, grants, angel rounds, and early-stage financial discipline.',
+      'Learn cash-flow planning and what investors actually look for in a pitch.'
     ],
     date: '2 Hours · 2027 Date TBA',
     venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
@@ -471,9 +458,8 @@ export const EHORYZON_EVENTS = {
     title: 'IPR & IP Management',
     tagline: 'Patents, copyrights, trademarks and protecting your innovations.',
     paragraphs: [
-      'Understand how Intellectual Property Rights protect inventions, software, designs and brand identities from day one.',
-      'Learn prior-art search basics, patent filing workflows, copyright vs trademark scope and how to turn IP into a strategic startup moat.',
-      'Essential for engineering innovators, researchers and student founders.'
+      'Protect inventions, software, and brand identities from day one.',
+      'Covers patents, copyrights, trademarks, and building a defensible IP moat.'
     ],
     date: '2 Hours · 2027 Date TBA',
     venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
@@ -501,9 +487,8 @@ export const EHORYZON_EVENTS = {
     title: 'Startup Legal & Ethical Steps',
     tagline: 'Entity registration, co-founder agreements, compliance and ethical leadership.',
     paragraphs: [
-      'Navigate the essential legal foundations every startup team needs before incorporating and signing customers.',
-      'Covers entity types, co-founder equity agreements, NDAs, basic regulatory compliance and building an ethical company culture.',
-      'Designed to help young teams avoid costly early-stage legal mistakes.'
+      'Navigate entity registration, co-founder equity splits, NDAs, and compliance essentials.',
+      'Build an ethical, legally sound foundation before launching.'
     ],
     date: '2 Hours · 2027 Date TBA',
     venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
@@ -533,9 +518,8 @@ export const EHORYZON_EVENTS = {
     title: 'TALENTIA – Cultural Fest',
     tagline: 'Competitive and showcase-based performances in Singing, Dance and Open Talent.',
     paragraphs: [
-      'TALENTIA – Cultural Fest is a cultural celebration featuring competitive and showcase-based performances in singing, dance and other talents, encouraging student participation, creativity and artistic expression.',
-      'Day 1 – Singing (Solo, Duet, Group) · Day 2 – Dance (Solo, Duo, Group) · Day 3 – Open Talent Showcase (Individual, Team for instrumental, bands, beatboxing, mimicry and creative stage performances, subject to sufficient registrations).',
-      'Intra-college participation exclusively for KEC students at Maharaja Auditorium, KEC (Open-Air Stage / Indoor Stage subject to availability and approval).'
+      'Celebrate campus artistry across Singing, Dance, and Open Talent Showcase at Maharaja Auditorium.',
+      'Perform solo, as a duo, or in groups up to 15 members for a ₹6,000 prize set.'
     ],
     date: 'Flexible · 2027 Dates TBA',
     venue: 'Maharaja Auditorium, KEC (Open-Air / Indoor Stage)',
@@ -565,9 +549,8 @@ export const EHORYZON_EVENTS = {
     title: 'Thirai Trivia (திரை-Trivia)',
     tagline: 'Innovative Short Film & Tribute Videos — Intra College cinema showcase.',
     paragraphs: [
-      'Thirai Trivia celebrates campus filmmaking and storytelling across two tracks: Innovative Short Films and Tribute Videos.',
-      'Showcase original direction, cinematography, sound design and sharp editing on the festival stage.',
-      'Open exclusively to current students of Kongu Engineering College (Intra-College Only).'
+      'Showcase original filmmaking and editing across Innovative Short Films and Tribute Videos.',
+      'Open exclusively to Kongu Engineering College students.'
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -597,9 +580,8 @@ export const EHORYZON_EVENTS = {
     title: 'Pitch Forge',
     tagline: '5-Day Inter-College Idea Pitching Event — ₹3,00,000 Prize Pool.',
     paragraphs: [
-      'Pitch Forge is a 5-day inter-college idea pitching challenge featuring a ₹3,00,000 total prize pool (₹60,000 per day).',
-      'Teams present ideas across five daily themes: Day 1 Smart Infrastructure & Industrial Innovation, Day 2 AgriTech & Health Care, Day 3 AI & Cyber Security, Day 4 Sustainable Mobility & Green Innovation, and Day 5 Open Innovation.',
-      'TRL 3+ projects are encouraged (prototypes optional). Pitching runs 9:30 AM – 12:30 PM followed by Prize Distribution at 2:00 PM – 3:30 PM.'
+      'Five days of high-stakes inter-college idea pitching across five daily innovation themes.',
+      'Present TRL 3+ ventures before industry experts and alumni for a ₹3,00,000 prize pool.'
     ],
     date: '5 Days · 9:30 AM – 3:30 PM',
     venue: 'Srinivasa Ramanujam & Radhakrishnan Seminar Halls',
