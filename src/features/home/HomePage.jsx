@@ -31,8 +31,8 @@ const DETAILS_MAP = {
   ],
   flagship: [
     'Flagship Event · Maharaja Auditorium',
-    'Pitch For Tomorrow',
-    'The ultimate startup showcase and innovation challenge — a full day event featuring a ₹1,50,000 prize pool across five themes: (1) Mobility and Industry 4.0, (2) Clean and green Tech (sustainability), (3) AI and Deeptech, (4) Agritech and healthcare, and (5) Open innovation.',
+    'Pitch Forge',
+    'The ultimate startup showcase and innovation challenge — a 5-day pitching event featuring a ₹3,00,000 prize pool (₹60,000/day) across five daily themes: (1) Smart Infrastructure & Industrial Innovation, (2) AgriTech & Health care, (3) AI & Cyber Security, (4) Sustainable Mobility & Green Innovation, and (5) Open Innovation.',
     'Official 2027 dates, rules and eligibility will follow the organizer announcement.'
   ],
   technical: [
@@ -475,7 +475,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="feature wrap" id="flagship" aria-label="The flagship event — Pitch For Tomorrow">
+      <section className="feature wrap" id="flagship" aria-label="The flagship event — Pitch Forge">
         <div className="section-top">
           <p className="eyebrow">The flagship event</p>
           <span className="status">2027 flagship preview</span>
@@ -483,11 +483,11 @@ export function HomePage() {
         <article className="pitch-card">
           <div className="pitch-media" aria-label="Spinning brushed-gold championship trophy with golden particles">
             <span className="pitch-media-glow" aria-hidden="true" />
-            <div className="pitch-prize-backdrop" aria-hidden="true" data-text="₹1,50,000">
-              <span>₹1,50,000</span>
+            <div className="pitch-prize-backdrop" aria-hidden="true" data-text="₹3,00,000">
+              <span>₹3,00,000</span>
             </div>
             <div className="pitch-media-title" aria-hidden="true">
-              PITCH FOR TOMORROW
+              PITCH FORGE
             </div>
             <div className="pitch-trophy-stage" aria-hidden="true">
               <ErrorBoundary fallback={TROPHY_FALLBACK}>

@@ -49,7 +49,14 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
   } = useRegistrationForm(ev, selectedTheme);
 
   const isTiered = ev.feeType === 'tiered';
-  const feeUnitLabel = isTiered ? 'tiered by format' : ev.feeType === 'team' ? 'per team' : 'per member';
+  const activeUnitFee = participationType === 'inter' && ev.interFee ? ev.interFee : ev.fee;
+  const feeUnitLabel = isTiered
+    ? 'tiered by format'
+    : ev.feeType === 'team'
+      ? 'per team'
+      : ev.interFee
+        ? `KEC ₹${ev.fee} / Inter ₹${ev.interFee}`
+        : 'per member';
   const feeCalcLabel = isTiered
     ? memberCount <= 1
       ? 'Solo / Individual (1 member)'
@@ -60,7 +67,7 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
           : `Group / Team (${memberCount} members: ₹250 + ${memberCount - 5} × ₹50)`
     : ev.feeType === 'team'
       ? `Flat team fee (${memberCount} ${memberCount === 1 ? 'member' : 'members'})`
-      : `${memberCount} ${memberCount === 1 ? 'member' : 'members'} × ₹${ev.fee}`;
+      : `${memberCount} ${memberCount === 1 ? 'member' : 'members'} × ₹${activeUnitFee}`;
   const isConfirmed = Boolean(successMessage);
   const teamChoices = Array.from({ length: Math.max(1, ev.maxTeam - minTeam + 1) }, (_, i) => minTeam + i);
   const tieredTier = memberCount <= 1 ? 'solo' : memberCount === 2 ? 'duo' : memberCount <= 5 ? 'group5' : 'group15';
@@ -84,7 +91,7 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
           </p>
         </div>
         <div className="reg-price" id="reg-fee-badge">
-          <strong>{isTiered ? '₹100+' : `₹${ev.fee}`}</strong>
+          <strong>{isTiered ? '₹100+' : `₹${activeUnitFee}`}</strong>
           <small>{feeUnitLabel}</small>
         </div>
       </div>

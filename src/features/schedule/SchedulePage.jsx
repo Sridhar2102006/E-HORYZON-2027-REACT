@@ -105,7 +105,7 @@ export function SchedulePage() {
             <div className="sch-pills" role="group" aria-label="Filter by arena">
               {[
                 ['all', 'All', ITEMS.length],
-                ['flagship', 'Pitch For Tomorrow', ITEMS.filter((x) => x.group === 'flagship').length],
+                ['flagship', 'Pitch Forge', ITEMS.filter((x) => x.group === 'flagship').length],
                 ['fabex', 'FabEX', ITEMS.filter((x) => x.group === 'fabex').length],
                 ['technopreneur', 'Technopreneur', ITEMS.filter((x) => x.group === 'technopreneur').length],
                 ['talentia', 'Talentia', ITEMS.filter((x) => x.group === 'talentia').length],

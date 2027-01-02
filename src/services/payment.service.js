@@ -26,12 +26,14 @@ export function buildQrRects(seedKey) {
   return rects;
 }
 
-export function calculateRegistrationFee(event, memberCount) {
+export function calculateRegistrationFee(event, memberCount, participationType = 'intra') {
   if (event.feeType === 'tiered') {
     if (memberCount <= 1) return 100;
     if (memberCount === 2) return 200;
     if (memberCount <= 5) return 250;
     return 250 + (memberCount - 5) * 50;
   }
-  return event.feeType === 'team' ? event.fee : event.fee * memberCount;
+  if (event.feeType === 'team') return event.fee;
+  const unitFee = participationType === 'inter' && event.interFee ? event.interFee : event.fee;
+  return unitFee * memberCount;
 }

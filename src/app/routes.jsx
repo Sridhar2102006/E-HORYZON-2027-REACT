@@ -107,6 +107,7 @@ export const routes = [
   { path: '/schedule', element: <SchedulePage /> },
   { path: '/about', element: <AboutPage /> },
   { path: '/flagship/pitch-for-tomorrow', element: <PitchForTomorrowPage /> },
+  { path: '/flagship/pitch-forge', element: <PitchForTomorrowPage /> },
 
   { path: '/fabex', element: <FabEXPage /> },
   { path: '/fabex/mech-arena', element: <MechArenaPage /> },

@@ -28,7 +28,7 @@ export function useRegistrationForm(ev, selectedTheme) {
 
   const qrRects = useMemo(() => buildQrRects(ev.id), [ev.id]);
   const memberCount = 1 + members.length;
-  const totalFee = calculateRegistrationFee(ev, memberCount);
+  const totalFee = calculateRegistrationFee(ev, memberCount, participationType);
   const isIntra = participationType === 'intra';
 
   const selectType = (type) => {

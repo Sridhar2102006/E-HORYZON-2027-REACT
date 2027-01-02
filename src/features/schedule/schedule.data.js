@@ -1,5 +1,5 @@
 export const SCHEDULE_GROUPS = [
-  { id: 'flagship', title: 'Flagship Event', subtitle: '₹1,50,000 Prize Pool' },
+  { id: 'flagship', title: 'Flagship Event', subtitle: '₹3,00,000 Prize Pool' },
   { id: 'fabex', title: 'FabEX · Technical Events', subtitle: '6 Events' },
   { id: 'technopreneur', title: 'Technopreneur · Entrepreneurship', subtitle: '4 Events' },
   { id: 'talentia', title: 'TALENTIA – Cultural Fest', subtitle: 'Intra-College Only' },
@@ -9,11 +9,11 @@ export const SCHEDULE_GROUPS = [
 ];
 
 export const SCHEDULE_ITEMS = [
-  { id: 'pitch-for-tomorrow', group: 'flagship', arena: 'Flagship Event', title: 'Pitch For Tomorrow', desc: 'The ultimate startup showcase and innovation challenge across 5 themes.', slot: 'Full Day · 2027 TBA', venue: 'Maharaja Auditorium', url: '/flagship/pitch-for-tomorrow' },
-  { id: 'mech-arena', group: 'fabex', arena: 'FabEX', title: 'Mech Arena', desc: 'Design Conclave — hands-on CAD modeling and rapid fabrication challenge.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/fabex/mech-arena' },
-  { id: 'electrical-odyssey', group: 'fabex', arena: 'FabEX', title: 'Electrical Odyssey', desc: 'Circuit analysis, smart power systems and troubleshooting competition.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/fabex/electrical-odyssey' },
-  { id: 'prompt-war', group: 'fabex', arena: 'FabEX', title: 'PROMPT WAR', desc: 'AI Prompt Engineering Competition — Image Replication & One-Prompt UI/UX Challenge.', slot: 'Full Day · 2027 TBA', venue: 'Computer Lab / Event Hall', url: '/fabex/prompt-war' },
-  { id: 'webify', group: 'fabex', arena: 'FabEX', title: 'webKraft', desc: 'Website Development World — UI/UX craft and responsive web engineering.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/fabex/webify' },
+  { id: 'pitch-for-tomorrow', group: 'flagship', arena: 'Flagship Event', title: 'Pitch Forge', desc: '5-day inter-college idea pitching challenge across 5 daily themes.', slot: '5 Days · 9:30 AM – 3:30 PM', venue: 'Ramanujam & Radhakrishnan Halls', url: '/flagship/pitch-for-tomorrow' },
+  { id: 'mech-arena', group: 'fabex', arena: 'FabEX', title: 'MechArena', desc: 'Open Innovation & Prototype Challenge across Hardware, IoT & Hardware–Software.', slot: '2027 Slot TBA', venue: 'Designated Exhibition Hall', url: '/fabex/mech-arena' },
+  { id: 'electrical-odyssey', group: 'fabex', arena: 'FabEX', title: 'Electrical Odyssey', desc: 'Circuit Design Challenge (45 mins) & Mini Hackathon (4 hrs) — Intra-College.', slot: 'Half Day · 2027 TBA', venue: 'KEC Campus', url: '/fabex/electrical-odyssey' },
+  { id: 'prompt-war', group: 'fabex', arena: 'FabEX', title: 'PROMPT WAR', desc: 'AI Prompt Engineering Competition — Image Replication (1 hr) & One-Prompt UI/UX (1.5–2 hrs).', slot: 'Half Day · 2027 TBA', venue: 'Computer Lab / Event Hall', url: '/fabex/prompt-war' },
+  { id: 'webify', group: 'fabex', arena: 'FabEX', title: 'webKraft', desc: 'Web Application Development — Concept to Creation & Beyond the Build (₹27,000 Pool).', slot: 'Full Day · 2027 TBA', venue: 'Seminar Halls / CC Labs', url: '/fabex/webify' },
   { id: 'buildscape', group: 'fabex', arena: 'FabEX', title: 'Buildscape', desc: 'Civil engineering, structural design and urban infrastructure challenge.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/fabex/buildscape' },
   { id: 'master-chef-mania', group: 'fabex', arena: 'FabEX', title: 'Master Chef Mania', desc: 'Culinary innovation, costing and food-brand pitching challenge.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/fabex/master-chef-mania' },
   { id: 'ipl-auction', group: 'technopreneur', arena: 'Technopreneur', title: 'IPL Auction', desc: 'Mastermind franchise bidding, squad valuation and purse strategy.', slot: '2027 Slot TBA', venue: 'KEC Campus', url: '/technopreneur/ipl-auction' },

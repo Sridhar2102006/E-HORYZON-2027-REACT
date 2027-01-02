@@ -88,7 +88,7 @@ export function WorkshopsPage() {
             <em>Workshops.</em>
           </h1>
           <p className="pft-hero-lead">
-            Five practical founder-readiness workshops covering product-market fit, business modeling, startup finance, intellectual property and legal foundations.
+            Expert-led 2-hour workshops combining conceptual sessions, live demonstrations and practical activities (₹200 Intra-KEC · ₹300 Inter-College · E-certificates provided).
           </p>
           <div className="pft-prize">
             <span className="pft-prize-label">WORKSHOP LINEUP</span>

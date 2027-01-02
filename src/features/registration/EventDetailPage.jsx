@@ -11,11 +11,11 @@ import { RegistrationStudio } from './components/RegistrationStudio';
 import { getInitials } from '../../shared/utils/formatters';
 
 const PFT_THEMES = [
-  ['Mobility and Industry 4.0', 'Engineering, automation and future mobility', '✦'],
-  ['Clean & Green Tech', 'Sustainability and resource efficiency', '✳'],
-  ['AI and Deeptech', 'Intelligent systems and emerging technology', '◇'],
-  ['Agritech and Healthcare', 'Solutions for health and agriculture', '✚'],
-  ['Open Innovation', 'Bold ideas beyond conventional tracks', '✧']
+  ['Day 1 · Smart Infrastructure & Industrial Innovation', 'Smart cities, manufacturing and industrial solutions', '✦'],
+  ['Day 2 · AgriTech & Health Care', 'Agricultural innovation and healthcare systems', '✚'],
+  ['Day 3 · AI & Cyber Security', 'Intelligent systems, automation and security', '◇'],
+  ['Day 4 · Sustainable Mobility & Green Innovation', 'Clean energy, EVs and sustainability', '✳'],
+  ['Day 5 · Open Innovation', 'Bold ideas beyond conventional tracks', '✧']
 ];
 
 const TALENTIA_SEGMENTS = [
@@ -51,7 +51,13 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
   const prefixWords = words.join(' ');
 
   const feeLabel =
-    ev.feeType === 'tiered' ? '₹100 – ₹750 (tiered)' : ev.feeType === 'team' ? `₹${ev.fee} / team` : `₹${ev.fee} / member`;
+    ev.feeType === 'tiered'
+      ? '₹100 – ₹750 (tiered)'
+      : ev.feeType === 'team'
+        ? `₹${ev.fee} / team`
+        : ev.interFee
+          ? `₹${ev.fee} (KEC) / ₹${ev.interFee} (Inter)`
+          : `₹${ev.fee} / member`;
   const isWorkshop = /workshop/i.test(ev.category);
 
   const highlightItems = isDedicatedPft
@@ -119,7 +125,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
                   </span>
                   <strong>
                     {isDedicatedPft
-                      ? '₹1,50,000'
+                      ? '₹3,00,000'
                       : ev.prizePool
                         ? ev.prizePool
                         : ev.id === 'ipl-auction'
@@ -224,7 +230,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
               </div>
             </section>
 
-            {isEditorial && (
+            {isEditorial && ev.backUrl !== '/fabex' && (
               <section className="ev-editorial-section" id="pft-themes-wrap" aria-labelledby="pft-theme-heading">
                 <h2 className="ev-editorial-heading" id="pft-theme-heading">
                   {isDedicatedPft ? (

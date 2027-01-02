@@ -6,27 +6,30 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'Mech Arena',
-    tagline: 'Design Conclave — Competitive, hands-on CAD modeling & fabrication challenge.',
+    title: 'MechArena – Open Innovation and Prototype Challenge',
+    tagline: 'Intra-college interdisciplinary innovation & physical prototype competition.',
     paragraphs: [
-      
+      'MechArena encourages Kongu Engineering College students across all engineering disciplines to identify real-world problems and build original physical prototypes.',
+      'Compete across three major themes: Hardware Innovation, Internet of Things (IoT), and Hardware–Software Integration through a three-round screening process.',
+      'Top 3 shortlisted teams advance to the final prototype exhibition and jury presentation (Prize Pool: ₹10,000 — 1st: ₹5,000, 2nd: ₹3,000, 3rd: ₹2,000).'
     ],
     date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
+    venue: 'Designated Exhibition Hall, KEC',
     fee: 100,
+    minTeam: 1,
     maxTeam: 3,
-    intraOnly: false,
+    intraOnly: true,
+    prizePool: '₹10,000',
     coordinators: [
-      // Add `photo: 'assets/coordinators/name.jpg'` when coordinator portraits are ready
-      { name: 'Rakshana M', phone: '+9173589 49887', photo: '' },
-      { name: 'Yogesh A', phone: '+9195970 06611', photo: '' }
+      { name: 'Rakshana M', phone: '+91 73589 49887', photo: '' },
+      { name: 'Yogesh A', phone: '+91 95970 06611', photo: '' }
     ],
     guidelines: [
-      'Team size: Individual or up to 3 members per team.',
-      'Participants must bring valid college ID cards for verification.',
-      'CAD software environment and problem statements will be provided on-site.',
-      'Judging criteria: geometric accuracy, design feasibility, speed and innovation.',
-      'Official 2027 round timings and software versions will be confirmed prior to the event.'
+      'Team size: Maximum 3 members per team (Intra-College, KEC engineering departments).',
+      'Themes: Hardware Innovation, Internet of Things (IoT), and Hardware–Software Integration.',
+      'Prize Pool: ₹10,000 (First: ₹5,000 · Second: ₹3,000 · Third: ₹2,000).',
+      '3-round screening & selection process; top 3 teams qualify for final exhibition and jury presentation.',
+      'Originality declaration & prototype safety verification required; copied projects are disqualified.'
     ],
     rulebook: {
       heading: 'Design Conclave — Mech Arena',
@@ -69,25 +72,29 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'Electrical Odyssey',
-    tagline: 'Circuit design, smart power systems and rapid fault-diagnosis challenge.',
+    title: 'Electrical Odyssey – Innovation Challenge',
+    tagline: 'Circuit Design Challenge (45 mins) & Mini Hackathon (4 hrs) — Intra-College.',
     paragraphs: [
-      
+      'A hands-on technical competition encouraging students to demonstrate circuit design skills, creativity and hardware-based problem-solving abilities.',
+      'Round 1 – Circuit Design Challenge (45 minutes): Design required circuits for electrical and electronic problem statements under time constraints.',
+      'Round 2 – Mini Hackathon (4 hours): Shortlisted teams build and demonstrate a simple working project (Prize Pool: ₹6,000).'
     ],
-    date: '2027 Date TBA',
+    date: 'Half Day · 2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
     fee: 100,
-    maxTeam: 2,
-    intraOnly: false,
+    minTeam: 1,
+    maxTeam: 3,
+    intraOnly: true,
+    prizePool: '₹6,000',
     coordinators: [
       { name: 'Tamilarasu M', phone: '+91 75581 28154' },
       { name: 'Charunethiraa KS', phone: '+91 93613 53797' }
     ],
     guidelines: [
-      'Team size: 1 to 2 members per team.',
-      'All standard lab components and multimeters will be provided at the venue.',
-      'Follow all lab safety protocols during live circuit testing rounds.',
-      'Judging criteria: circuit correctness, optimization and troubleshooting speed.'
+      'Team size: Maximum 3 members per team (Intra-College, ₹100 per head).',
+      'Prize Pool: ₹6,000 · Event Duration: Half day.',
+      'Round 1 (45 mins): Circuit Design Challenge — evaluated on circuit correctness, design approach and concept clarity.',
+      'Round 2 (4 hours): Mini Hackathon — shortlisted teams design and demonstrate a working hardware project.'
     ]
   },
   'prompt-war': {
@@ -99,26 +106,26 @@ export const EHORYZON_EVENTS = {
     tagline: 'AI Prompt Engineering Competition — Image Replication & One-Prompt UI/UX Challenge.',
     paragraphs: [
       'A technical competition assessing creativity, prompt engineering, visual observation and problem-solving through AI-assisted image generation and user interface design.',
-      'Round 1 – Image Replication Challenge (10 minutes): Two AI-generated reference images are displayed simultaneously. Recreate both using up to 5 prompts per image (10 per team) with free-tier AI tools and a maximum of 2 accounts per team.',
-      'Round 2 – One-Prompt UI/UX Challenge (20 minutes): Shortlisted teams generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool (no working app or backend required).'
+      'Round 1 – Image Replication Challenge (1 hour): Two AI-generated reference images are displayed simultaneously. Recreate both using up to 5 prompts per image (10 per team) with free-tier AI tools and max 2 accounts per team.',
+      'Round 2 – One-Prompt UI/UX Challenge (1.5 to 2 hours): Shortlisted teams generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool.'
     ],
-    date: 'Full Day · 2027 Date TBA',
+    date: 'Half Day · 2027 Date TBA',
     venue: 'Designated Event Hall / Computer Laboratory',
     fee: 100,
-    minTeam: 2,
+    minTeam: 3,
     maxTeam: 3,
     intraOnly: true,
+    prizePool: '₹10,000',
     coordinators: [
       { name: 'SANTHOSH P', phone: '+91 98439 14466' },
       { name: 'HANSHIKAA S', phone: '+91 94430 27263' }
     ],
     guidelines: [
-      'Team size: 2 to 3 members per team; team participation only (Intra-College).',
-      'Registration fee: ₹100 per participant · Prize Pool: ₹10,000 (First: ₹5,000; Second: ₹3,000; Third: ₹2,000).',
-      'Round 1 (10 mins): Recreate 2 AI-generated reference images using up to 5 prompts per image (10 per team) on free-tier AI tools (max 2 accounts/team).',
-      'Round 2 (20 mins): Generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool.',
-      'Write prompts during the event; direct reference-image uploads are prohibited. Retain prompt and generation histories.',
-      'No follow-up prompts, regeneration or manual editing in Round 2. Paid features or excess prompts result in disqualification. Jury decisions are final.'
+      'Team size: Strictly 3 members per team; team participation only (Intra-College).',
+      'Registration fee: ₹100 per participant · Prize Pool: ₹10,000 (First: ₹5,000 · Second: ₹3,000 · Third: ₹2,000).',
+      'Round 1 (1 hour): Recreate 2 AI-generated reference images using up to 5 prompts per image (10 per team) on free-tier AI tools (max 2 accounts/team).',
+      'Round 2 (1.5 to 2 hours): Generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool.',
+      'Write prompts during the event; direct reference-image uploads are prohibited. Retain prompt and generation histories.'
     ]
   },
   'webify': {
@@ -126,27 +133,30 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'webKraft',
-    tagline: 'Website Development World — Modern UI/UX craft and responsive web engineering.',
+    title: 'WebKraft - Web Application Development',
+    tagline: 'Concept to Creation & Beyond the Build — ₹27,000 Prize Pool.',
     paragraphs: [
-      'webKraft challenges front-end builders and UI/UX designers to transform a live problem brief into a responsive, production-grade web experience.',
-      'Combine clean semantic markup, modern visual hierarchy, accessibility and smooth interactivity under realistic sprint constraints.',
-      'Stand out with thoughtful user flows, crisp typography and bug-free execution across desktop and mobile viewports.'
+      'WebKraft pushes participants to think beyond conventional solutions and build web applications that address real-world needs from ideation to functional product.',
+      'Ideation Phase & Round 1 (Concept to Creation): Select one of 4 announced themes, submit a project abstract during registration, and build a functional application evaluated on innovation, UI/UX, and technical completeness.',
+      'Round 2 (Beyond the Build): Integrate an on-the-spot jury-assigned feature within the given timeframe (Prize Pool: ₹27,000 — ₹5,000 per theme winner + ₹7,000 Best Performer).'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
-    fee: 100,
-    maxTeam: 2,
+    date: 'Full Day · 2027 Date TBA',
+    venue: 'Seminar Halls / Designated Labs (CC)',
+    fee: 200,
+    maxTeam: 4,
     intraOnly: false,
+    minTeam: 2,
+    prizePool: '₹27,000',
     coordinators: [
       { name: 'Bhavana R', phone: '+91 89030 55603' },
       { name: 'Shahul Hameed M', phone: '+91 82482 66487' }
     ],
     guidelines: [
-      'Team size: 1 to 2 members per team.',
-      'Bring your own laptop or use the designated lab workstations as announced.',
-      'Responsive design across mobile and desktop screens is mandatory.',
-      'Judging criteria: UI/UX aesthetics, code quality, responsiveness and feature completeness.'
+      'Team size: 2 to 4 members per team (Intra & Inter-College allowed, ₹200 per participant).',
+      'Prize Pool: ₹27,000 (One winner per theme × ₹5,000 + Best Performer Team ₹7,000).',
+      'Ideation: Choose from 4 announced themes and submit a project abstract during registration.',
+      'Round 1 (Concept to Creation): Evaluated on innovation, UI/UX, technical implementation and completeness.',
+      'Round 2 (Beyond the Build): Integrate an additional jury-assigned requirement within the timeframe.'
     ]
   },
   'buildscape': {
@@ -185,26 +195,28 @@ export const EHORYZON_EVENTS = {
     backUrl: '/technopreneur',
     backLabel: 'Technopreneur',
     title: 'IPL Auction',
-    tagline: 'Mastermind franchise bidding, squad valuation and capital strategy.',
+    tagline: 'IPL History Quiz, Mini Auction & Mega Auction — 3 to 5 Members (Intra-College).',
     paragraphs: [
-      'IPL Auction (Mastermind) blends cricket intelligence with capital allocation, negotiation and live bidding psychology.',
-      'Manage a fixed virtual purse across high-stakes auction rounds to assemble the most balanced, high-impact playing XI.',
-      'Outthink rival franchises with smart player valuations, retention calls and tactical budget discipline.'
+      'A simulated IPL player auction competition assessing cricket knowledge, strategic bidding, budget management and team-building skills.',
+      'Round 1 – IPL History Quiz: Qualifying teams advance to the Mini Auction (Round 2) in two batches, where the top 5 teams from each batch qualify.',
+      'Round 3 – Mega Auction: 10 finalists assemble their dream squad within the prescribed virtual budget (Prize Pool: ₹10,000 — 1st: ₹5,000, 2nd: ₹3,000, 3rd: ₹2,000).'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
+    date: 'Full Day · 2027 Date TBA',
+    venue: 'Designated Event Hall / Computer Laboratory',
     fee: 100,
-    maxTeam: 3,
-    intraOnly: false,
+    maxTeam: 5,
+    intraOnly: true,
+    minTeam: 3,
+    prizePool: '₹10,000',
     coordinators: [
       { name: 'Manish B L', phone: '+91 77083 89144' },
       { name: 'BHARANEETHARAN', phone: '+91 95146 67878' }
     ],
     guidelines: [
-      'Team size: 2 to 3 members per franchise.',
-      'A preliminary quiz round may shortlist teams for the live mega auction.',
-      'Teams must meet minimum squad composition rules within the allotted purse.',
-      'Judging criteria: squad balance, value-for-money picks and tactical depth.'
+      'Team size: 3 to 5 members per team; team participation only (Intra-College, ₹100 per participant).',
+      'Prize Pool: ₹10,000 (First: ₹5,000 · Second: ₹3,000 · Third: ₹2,000).',
+      'Round 1 (IPL History Quiz) → Round 2 (Mini Auction, 2 batches, top 5 each) → Round 3 (Mega Auction, 10 finalists).',
+      'Laptops may be brought if needed; auction rules and final ranking criteria will be briefed at the venue.'
     ]
   },
   'stocks-and-shares': {
@@ -371,13 +383,15 @@ export const EHORYZON_EVENTS = {
     paragraphs: [
       'Discover how successful startups bridge the gap between an exciting idea and a product that customers genuinely need and pay for.',
       'Walk through structured customer interviews, value proposition mapping, rapid MVP experiments and retention signals.',
-      'Ideal for student builders preparing for Pitch For Tomorrow, B-Plan or early-stage product launches.'
+      'Ideal for student builders preparing for Pitch Forge, B-Plan or early-stage product launches.'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
-    fee: 100,
+    date: '2 Hours · 2027 Date TBA',
+    venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
+    fee: 200,
     maxTeam: 1,
     intraOnly: false,
+    interFee: 300,
+    minTeam: 1,
     coordinators: [
       { name: 'Dheepesh', phone: '+91 99409 00999' },
       { name: 'Aswin', phone: '+91 93641 69000' }
@@ -401,11 +415,13 @@ export const EHORYZON_EVENTS = {
       'Explore B2B vs B2C distribution, customer acquisition cost, lifetime value and scalable revenue architecture.',
       'Leave with a clear canvas to stress-test any student venture or startup idea.'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
-    fee: 100,
+    date: '2 Hours · 2027 Date TBA',
+    venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
+    fee: 200,
     maxTeam: 1,
     intraOnly: false,
+    interFee: 300,
+    minTeam: 1,
     coordinators: [
       { name: 'Dheepesh', phone: '+91 99409 00999' },
       { name: 'Aswin', phone: '+91 93641 69000' }
@@ -429,11 +445,13 @@ export const EHORYZON_EVENTS = {
       'Learn practical cash-flow planning, burn-rate tracking, cap-table fundamentals and what investors actually look for in a pitch.',
       'Equips student founders to manage money wisely before and after raising funds.'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
-    fee: 100,
+    date: '2 Hours · 2027 Date TBA',
+    venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
+    fee: 200,
     maxTeam: 1,
     intraOnly: false,
+    interFee: 300,
+    minTeam: 1,
     coordinators: [
       { name: 'Dheepesh', phone: '+91 99409 00999' },
       { name: 'Aswin', phone: '+91 93641 69000' }
@@ -457,11 +475,13 @@ export const EHORYZON_EVENTS = {
       'Learn prior-art search basics, patent filing workflows, copyright vs trademark scope and how to turn IP into a strategic startup moat.',
       'Essential for engineering innovators, researchers and student founders.'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
-    fee: 100,
+    date: '2 Hours · 2027 Date TBA',
+    venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
+    fee: 200,
     maxTeam: 1,
     intraOnly: false,
+    interFee: 300,
+    minTeam: 1,
     coordinators: [
       { name: 'Dheepesh', phone: '+91 99409 00999' },
       { name: 'Aswin', phone: '+91 93641 69000' }
@@ -485,11 +505,13 @@ export const EHORYZON_EVENTS = {
       'Covers entity types, co-founder equity agreements, NDAs, basic regulatory compliance and building an ethical company culture.',
       'Designed to help young teams avoid costly early-stage legal mistakes.'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
-    fee: 100,
+    date: '2 Hours · 2027 Date TBA',
+    venue: 'Maharaja Auditorium / C. K. Prahalad Hall, MBA Block, KEC',
+    fee: 200,
     maxTeam: 1,
     intraOnly: false,
+    interFee: 300,
+    minTeam: 1,
     coordinators: [
       { name: 'Dheepesh', phone: '+91 99409 00999' },
       { name: 'Aswin', phone: '+91 93641 69000' }
@@ -569,21 +591,24 @@ export const EHORYZON_EVENTS = {
   // ── FLAGSHIP EVENT (Pitch For Tomorrow) ────────────────────────────────────
   'pitch-for-tomorrow': {
     id: 'pitch-for-tomorrow',
-    category: 'Flagship Event · ₹1,50,000 Prize Pool',
+    category: 'Flagship Event · ₹3,00,000 Prize Pool',
     backUrl: '/#flagship',
     backLabel: 'Home',
-    title: 'Pitch For Tomorrow',
-    tagline: 'The ultimate startup showcase and innovation challenge at Maharaja Auditorium.',
+    title: 'Pitch Forge',
+    tagline: '5-Day Inter-College Idea Pitching Event — ₹3,00,000 Prize Pool.',
     paragraphs: [
-      'Pitch For Tomorrow is the flagship startup and innovation challenge of E-HORYZON 2K27, featuring a ₹1,50,000 prize pool.',
-      'Compete across five themes: (1) Mobility and Industry 4.0, (2) Clean and green Tech (sustainability), (3) AI and Deeptech, (4) Agritech and healthcare, and (5) Open innovation.',
-      'Present your prototype, business model and impact roadmap to industry leaders, investors and ecosystem mentors.'
+      'Pitch Forge is a 5-day inter-college idea pitching challenge featuring a ₹3,00,000 total prize pool (₹60,000 per day).',
+      'Teams present ideas across five daily themes: Day 1 Smart Infrastructure & Industrial Innovation, Day 2 AgriTech & Health Care, Day 3 AI & Cyber Security, Day 4 Sustainable Mobility & Green Innovation, and Day 5 Open Innovation.',
+      'TRL 3+ projects are encouraged (prototypes optional). Pitching runs 9:30 AM – 12:30 PM followed by Prize Distribution at 2:00 PM – 3:30 PM.'
     ],
-    date: '2027 Dates TBA · Full Day Event',
-    venue: 'Maharaja Auditorium, KEC',
-    fee: 100,
+    date: '5 Days · 9:30 AM – 3:30 PM',
+    venue: 'Srinivasa Ramanujam & Radhakrishnan Seminar Halls',
+    fee: 350,
     maxTeam: 4,
     intraOnly: false,
+    interFee: 600,
+    minTeam: 1,
+    prizePool: '₹3,00,000',
     coordinators: [
       { name: 'Dharssiga K', phone: '+91 86676 66219' },
       { name: 'Abinaya M S', phone: '+91 75981 53313' },
@@ -591,10 +616,10 @@ export const EHORYZON_EVENTS = {
       { name: 'Ragul K B', phone: '+91 97872 27255' }
     ],
     guidelines: [
-      'Themes: Mobility & Industry 4.0, Clean & Green Tech, AI & Deeptech, Agritech & Healthcare, Open Innovation.',
-      'Team size: 1 to 4 members per startup team.',
-      'Shortlisted teams will pitch live at Maharaja Auditorium.',
-      'Official 2027 submission deadlines and deck guidelines will follow the organizer announcement.'
+      'Team size: 1 to 4 members per team (Inter-College Pitching Event · ₹350/head KEC · ₹600/head Other Colleges).',
+      'Prize Pool: ₹3,00,000 total (₹60,000 per day across 5 days).',
+      'Format: Idea presentation before industry experts / alumni & faculty jury (TRL 3+ encouraged; prototypes optional).',
+      'Schedule: 9:30 AM – 12:30 PM Pitching · 2:00 PM – 3:30 PM Prize Distribution.'
     ]
   }
 };
