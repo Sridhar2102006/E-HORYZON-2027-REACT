@@ -103,7 +103,7 @@ export function UdyamiBazaarPage() {
                   setModalData({
                     label: 'Udyami Bazzar · Stall Booking',
                     title: 'Stall bookings open soon',
-                    copy: 'Interested student entrepreneurs, creators and pop-up vendors can apply once the official 2027 bazaar guidelines and slot allocation window are published.'
+                    copy: 'Interested student entrepreneurs, creators and pop-up vendors can apply once the official 2027 bazaar guidelines and slot allocation window are published. Coordinators: Kishore S M (+91 97915 83365), Kavin S M A (+91 88071 10599), Pranesh B R (+91 83004 53308), Sridharan S (+91 79045 11109).'
                   })
                 }
               >

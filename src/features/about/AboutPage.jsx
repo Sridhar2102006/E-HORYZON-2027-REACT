@@ -227,6 +227,12 @@ export function AboutPage() {
               <span>Startup activities</span>
               <small>Names to be announced</small>
             </div>
+            <div>
+              <span>Technical Team</span>
+              <small>
+                Rofina (+91 84387 43482) · Sridhar S (+91 93420 27344) · Vipin G (+91 80729 42720) · Vijay Anand M (+91 97875 55656)
+              </small>
+            </div>
           </div>
           <p className="roster-note">Contact and professional profile links will be included with the approved team information.</p>
         </section>

@@ -9,22 +9,20 @@ export const EHORYZON_EVENTS = {
     title: 'Mech Arena',
     tagline: 'Design Conclave — Competitive, hands-on CAD modeling & fabrication challenge.',
     paragraphs: [
-      'Design Conclave — Competitive, hands-on CAD modeling event testing speed, creativity, technical accuracy, and practical design thinking.',
-      'Progress through rapid concept modeling to detailed design planning and real-world fabrication simulating industry-style product development.',
-      'Work under time constraints and problem-based challenges converting ideas into functional designs using CAD tools.'
+      
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
     fee: 100,
-    maxTeam: 2,
+    maxTeam: 3,
     intraOnly: false,
     coordinators: [
       // Add `photo: 'assets/coordinators/name.jpg'` when coordinator portraits are ready
-      { name: 'RITHESH V K', phone: '+916381695612', photo: '' },
-      { name: 'HARIRAM R', phone: '+919750134721', photo: '' }
+      { name: 'Rakshana M', phone: '+9173589 49887', photo: '' },
+      { name: 'Yogesh A', phone: '+9195970 06611', photo: '' }
     ],
     guidelines: [
-      'Team size: Individual or up to 2 members per team.',
+      'Team size: Individual or up to 3 members per team.',
       'Participants must bring valid college ID cards for verification.',
       'CAD software environment and problem statements will be provided on-site.',
       'Judging criteria: geometric accuracy, design feasibility, speed and innovation.',
@@ -74,9 +72,7 @@ export const EHORYZON_EVENTS = {
     title: 'Electrical Odyssey',
     tagline: 'Circuit design, smart power systems and rapid fault-diagnosis challenge.',
     paragraphs: [
-      'Electrical Odyssey puts teams through real-world circuit analysis, sustainable power concepts and hands-on electrical problem-solving.',
-      'Navigate multi-stage rounds covering component identification, schematic debugging, energy efficiency and practical circuit assembly.',
-      'Built for speed, analytical clarity and safe engineering execution under competitive time pressure.'
+      
     ],
     date: '2027 Date TBA',
     venue: 'KEC Campus · Venue TBA',
@@ -84,8 +80,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Tamilarasu M', phone: '+91 75581 28154' },
+      { name: 'Charunethiraa KS', phone: '+91 93613 53797' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -113,8 +109,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'SANTHOSH P', phone: '+91 98439 14466' },
+      { name: 'HANSHIKAA S', phone: '+91 94430 27263' }
     ],
     guidelines: [
       'Team size: 2 to 3 members per team; team participation only (Intra-College).',
@@ -143,8 +139,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Bhavana R', phone: '+91 89030 55603' },
+      { name: 'Shahul Hameed M', phone: '+91 82482 66487' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -171,8 +167,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Srilakshmi K', phone: '+91 91502 60805' },
+      { name: 'Dayaanidhi S V', phone: '+91 95144 61515' }
     ],
     guidelines: [
       'Team size: 1 to 3 members per team.',
@@ -201,8 +197,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Manish B L', phone: '+91 77083 89144' },
+      { name: 'BHARANEETHARAN', phone: '+91 95146 67878' }
     ],
     guidelines: [
       'Team size: 2 to 3 members per franchise.',
@@ -229,8 +225,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Akshaya K', phone: '+91 81100 11640' },
+      { name: 'Madhu sri M', phone: '+91 63690 98912' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -257,8 +253,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Abhiram S M', phone: '+91 83007 51692' },
+      { name: 'Pooja S', phone: '+91 93428 33350' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -285,8 +281,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Iniyaasri S', phone: '+91 95669 60655' },
+      { name: 'Anusuya R', phone: '+91 93445 72926' }
     ],
     guidelines: [
       'Team size: 1 to 3 members per team.',
@@ -315,8 +311,9 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Prithisha P S', phone: '+91 63749 90474' },
+      { name: 'Sakthi Shri R G', phone: '+91 77080 46390' },
+      { name: 'Pawan S', phone: '+91 96003 77655' }
     ],
     guidelines: [
       'Participation & Team Size: Intra-college (KEC) only — individual or teams of 1 to 3 members.',
@@ -382,8 +379,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dheepesh', phone: '+91 99409 00999' },
+      { name: 'Aswin', phone: '+91 93641 69000' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -410,8 +407,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dheepesh', phone: '+91 99409 00999' },
+      { name: 'Aswin', phone: '+91 93641 69000' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -438,8 +435,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dheepesh', phone: '+91 99409 00999' },
+      { name: 'Aswin', phone: '+91 93641 69000' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -466,8 +463,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dheepesh', phone: '+91 99409 00999' },
+      { name: 'Aswin', phone: '+91 93641 69000' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -494,8 +491,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dheepesh', phone: '+91 99409 00999' },
+      { name: 'Aswin', phone: '+91 93641 69000' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -525,8 +522,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 15,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dheepesh', phone: '+91 99409 00999' },
+      { name: 'Aswin', phone: '+91 93641 69000' }
     ],
     guidelines: [
       'Participation type: Intra-college participation — exclusively for KEC students.',
@@ -556,8 +553,10 @@ export const EHORYZON_EVENTS = {
     maxTeam: 4,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Viswa N', phone: '+91 99442 86294' },
+      { name: 'Dharun Kumar', phone: '+91 95149 68133' },
+      { name: 'Saajidha Anjum', phone: '+91 88701 92546' },
+      { name: 'Raksitha', phone: '+91 88077 40113' }
     ],
     guidelines: [
       'Intra-College Only: Exclusively open to Kongu Engineering College students (@kongu.edu).',
@@ -586,8 +585,10 @@ export const EHORYZON_EVENTS = {
     maxTeam: 4,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact to be announced' },
-      { name: 'Coordinator 2', phone: 'Contact to be announced' }
+      { name: 'Dharssiga K', phone: '+91 86676 66219' },
+      { name: 'Abinaya M S', phone: '+91 75981 53313' },
+      { name: 'Panbalan P I', phone: '+91 74484 99490' },
+      { name: 'Ragul K B', phone: '+91 97872 27255' }
     ],
     guidelines: [
       'Themes: Mobility & Industry 4.0, Clean & Green Tech, AI & Deeptech, Agritech & Healthcare, Open Innovation.',
