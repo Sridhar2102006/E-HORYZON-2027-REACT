@@ -32,6 +32,8 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
     setErrors,
     successMessage,
     qrRects,
+    minTeam,
+    minExtra,
     maxExtra,
     memberCount,
     totalFee,
@@ -60,8 +62,15 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
       ? `Flat team fee (${memberCount} ${memberCount === 1 ? 'member' : 'members'})`
       : `${memberCount} ${memberCount === 1 ? 'member' : 'members'} × ₹${ev.fee}`;
   const isConfirmed = Boolean(successMessage);
-  const teamChoices = Array.from({ length: ev.maxTeam }, (_, i) => i + 1);
+  const teamChoices = Array.from({ length: Math.max(1, ev.maxTeam - minTeam + 1) }, (_, i) => minTeam + i);
   const tieredTier = memberCount <= 1 ? 'solo' : memberCount === 2 ? 'duo' : memberCount <= 5 ? 'group5' : 'group15';
+  const isOpenTalent = /open talent/i.test(selectedTheme || '');
+  const isDanceSegment = /dance/i.test(selectedTheme || '');
+  const formatLabels = isOpenTalent
+    ? { solo: 'Individual (₹100)', duo: 'Team 2 (₹200)', group5: 'Team 3–5 (₹250)', group15: 'Team 6–15 (+₹50/extra)' }
+    : isDanceSegment
+      ? { solo: 'Solo (₹100)', duo: 'Duo (₹200)', group5: 'Group 3–5 (₹250)', group15: 'Group 6–15 (+₹50/extra)' }
+      : { solo: 'Solo (₹100)', duo: 'Duet (₹200)', group5: 'Group 3–5 (₹250)', group15: 'Group 6–15 (+₹50/extra)' };
 
   return (
     <section className="reg-card" id="registration" aria-labelledby="reg-heading">
@@ -161,19 +170,19 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
               <div className="reg-segment" role="group" aria-label="Select performance format">
                 <label>
                   <input type="radio" name="talentiaTier" checked={tieredTier === 'solo'} onChange={() => setTeamSize(1)} />
-                  <span>Solo (₹100)</span>
+                  <span>{formatLabels.solo}</span>
                 </label>
                 <label>
                   <input type="radio" name="talentiaTier" checked={tieredTier === 'duo'} onChange={() => setTeamSize(2)} />
-                  <span>Duet / Duo (₹200)</span>
+                  <span>{formatLabels.duo}</span>
                 </label>
                 <label>
                   <input type="radio" name="talentiaTier" checked={tieredTier === 'group5'} onChange={() => setTeamSize(Math.min(5, Math.max(3, memberCount)))} />
-                  <span>Group 3–5 (₹250)</span>
+                  <span>{formatLabels.group5}</span>
                 </label>
                 <label>
                   <input type="radio" name="talentiaTier" checked={tieredTier === 'group15'} onChange={() => setTeamSize(Math.max(6, memberCount))} />
-                  <span>Group 6–15 (+₹50/extra)</span>
+                  <span>{formatLabels.group15}</span>
                 </label>
               </div>
               {memberCount >= 3 && (
@@ -203,11 +212,17 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
             </output>
           </div>
 
+          {isTiered && !selectedTheme && (
+            <p className="ptype-hint" id="talentia-segment-hint">
+              Please select a segment (Singing, Dance, or Open Talent Showcase) on the left to continue.
+            </p>
+          )}
+
           <button
             type="button"
             className="reg-primary-btn"
             id="next-step-1"
-            disabled={!participationType}
+            disabled={!participationType || (isTiered && !selectedTheme)}
             onClick={goToDetails}
           >
             <span>Continue to details</span>
@@ -411,7 +426,12 @@ export function RegistrationStudio({ event: ev, selectedTheme, onUpiPreview, onW
                     <div key={idx} className="reg-member-card">
                       <div className="reg-member-top">
                         <strong>Team Member {idx + 2}</strong>
-                        <button type="button" className="reg-remove-btn" onClick={() => removeMember(idx)}>
+                        <button
+                          type="button"
+                          className="reg-remove-btn"
+                          disabled={members.length <= minExtra}
+                          onClick={() => removeMember(idx)}
+                        >
                           Remove
                         </button>
                       </div>

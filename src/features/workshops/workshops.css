@@ -13,6 +13,10 @@ body.fabex-page.ev-pft .pft-hero-art {
   background: url(/assets/fabex-mural.webp) right center/cover no-repeat;
 }
 
+body.fabex-page.workshops-pft.ev-pft .pft-hero-art {
+  background: url(/assets/arena-art.png) 0 100%/200% 200% no-repeat;
+}
+
 body.fabex-page.ev-pft .pft-hero-shade {
   background:
     linear-gradient(90deg, #080808f8 0%, #0b0805d4 34%, #0b080518 68%),

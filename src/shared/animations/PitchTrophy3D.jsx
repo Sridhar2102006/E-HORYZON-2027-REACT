@@ -1,23 +1,82 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
+function hasWebGLSupport() {
+  try {
+    const testCanvas = document.createElement('canvas');
+    return Boolean(
+      window.WebGLRenderingContext &&
+        (testCanvas.getContext('webgl2') ||
+          testCanvas.getContext('webgl') ||
+          testCanvas.getContext('experimental-webgl'))
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function TrophyFallback({ className = 'pitch-trophy-fallback' }) {
+  return (
+    <img
+      src="/assets/pitch-trophy.jpg"
+      alt="Pitch For Tomorrow Gold Championship Trophy"
+      className={className}
+      loading="lazy"
+    />
+  );
+}
+
 export function PitchTrophy3D() {
   const canvasRef = useRef(null);
+  const [webglUnavailable, setWebglUnavailable] = useState(() => !hasWebGLSupport());
 
   useEffect(() => {
+    if (webglUnavailable) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const media = canvas.closest('.pitch-media');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
+    let renderer = null;
+    let pmrem = null;
+    let envTex = null;
+    let roomEnv = null;
+    let ro = null;
+    let io = null;
+    let rafId = 0;
+    let disposed = false;
+    let loadedModel = null;
+
+    const onContextLost = (e) => {
+      e.preventDefault();
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      setWebglUnavailable(true);
+    };
+
+    const onContextRestored = () => {
+      setWebglUnavailable(false);
+    };
+
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch {
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      setWebglUnavailable(true);
+      return;
+    }
+
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -25,8 +84,9 @@ export function PitchTrophy3D() {
     renderer.toneMappingExposure = 1.28;
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem = new THREE.PMREMGenerator(renderer);
+    roomEnv = new RoomEnvironment();
+    envTex = pmrem.fromScene(roomEnv, 0.04).texture;
     scene.environment = envTex;
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
@@ -50,7 +110,6 @@ export function PitchTrophy3D() {
 
     let baseY = -0.06;
     let modelLoaded = false;
-    let disposed = false;
 
     const loader = new GLTFLoader();
     loader.load(
@@ -58,6 +117,7 @@ export function PitchTrophy3D() {
       (gltf) => {
         if (disposed) return;
         const model = gltf.scene;
+        loadedModel = model;
         const box = new THREE.Box3().setFromObject(model);
         const size = new THREE.Vector3();
         const center = new THREE.Vector3();
@@ -84,12 +144,13 @@ export function PitchTrophy3D() {
         renderer.render(scene, camera);
       },
       undefined,
-      (err) => {
-        console.error('Failed to load E-HORYZON-Gold-Trophy.glb:', err);
+      () => {
+        if (!disposed) setWebglUnavailable(true);
       }
     );
 
     function resize() {
+      if (!renderer) return;
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(1, Math.floor(rect.width));
       const h = Math.max(1, Math.floor(rect.height));
@@ -102,11 +163,10 @@ export function PitchTrophy3D() {
     }
 
     resize();
-    let ro = null;
     if ('ResizeObserver' in window) {
       ro = new ResizeObserver(() => {
         resize();
-        if (reducedMotion) renderer.render(scene, camera);
+        if (reducedMotion && renderer) renderer.render(scene, camera);
       });
       ro.observe(canvas);
     } else {
@@ -167,7 +227,6 @@ export function PitchTrophy3D() {
     }
 
     let isVisible = true;
-    let io = null;
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver(
         (entries) => {
@@ -180,7 +239,6 @@ export function PitchTrophy3D() {
 
     let elapsed = 0;
     let lastTime = performance.now();
-    let rafId = 0;
 
     function animate(now) {
       if (disposed) return;
@@ -213,6 +271,8 @@ export function PitchTrophy3D() {
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       ro?.disconnect();
       io?.disconnect();
       window.removeEventListener('resize', resize);
@@ -223,11 +283,25 @@ export function PitchTrophy3D() {
         window.removeEventListener('pointerup', endDrag);
         window.removeEventListener('pointercancel', endDrag);
       }
-      pmrem.dispose();
-      envTex.dispose();
-      renderer.dispose();
+      if (loadedModel) {
+        loadedModel.traverse((child) => {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((m) => m.dispose?.());
+          }
+        });
+      }
+      roomEnv?.dispose?.();
+      pmrem?.dispose();
+      envTex?.dispose();
+      renderer?.dispose();
     };
-  }, []);
+  }, [webglUnavailable]);
+
+  if (webglUnavailable) {
+    return <TrophyFallback />;
+  }
 
   return <canvas id="pitch-trophy-3d" ref={canvasRef} className="pitch-trophy-canvas" />;
 }

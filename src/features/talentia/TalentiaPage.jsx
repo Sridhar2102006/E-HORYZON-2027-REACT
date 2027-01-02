@@ -66,7 +66,7 @@ export function TalentiaPage() {
             </div>
             <div className="pft-hero-actions">
               <a className="pft-gold-btn" href="#reg-heading">
-                Explore registration
+                Register now
               </a>
               <button
                 type="button"

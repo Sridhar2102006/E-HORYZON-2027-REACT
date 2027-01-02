@@ -100,7 +100,7 @@ export function FabEXPage() {
             <em>FabEX.</em>
           </h1>
           <p className="pft-hero-lead">
-            Six hands-on engineering, digital and culinary competitions built to test fabrication, circuitry, game craft, web engineering, structural design and food innovation.
+            Six hands-on engineering, digital and culinary competitions built to test fabrication, circuitry, AI prompt engineering, web engineering, structural design and food innovation.
           </p>
           <div className="pft-prize">
             <span className="pft-prize-label">EVENT LINEUP</span>

@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BentoCarousel } from '../../shared/components/BentoCarousel';
 import { DetailsDialog } from '../../shared/components/DetailsDialog';
 import { useBodyClass } from '../../shared/hooks/useBodyClass';
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
 import { ArenaLayout } from '../../shared/layouts/ArenaLayout';
 import '../../shared/styles/categories.css';
+import '../registration/registration.css';
 import './workshops.css';
 
 const WORKSHOP_ITEMS = [
@@ -72,49 +74,55 @@ const WORKSHOP_ITEMS = [
 
 export function WorkshopsPage() {
   useDocumentTitle('Workshops | E-HORYZON 2K27');
-  useBodyClass('cat-page fabex-page');
+  useBodyClass('cat-page fabex-page workshops-pft ev-pft');
   const [modalItem, setModalItem] = useState(null);
 
   return (
     <ArenaLayout active="workshops">
-      <section className="cat-hero" aria-labelledby="cat-title">
-        <div className="cat-hero-bg bg-talentia" aria-hidden="true" />
-        <div className="cat-hero-inner">
-          <div>
-            <p className="cat-crumb">
-              <a href="/">Home</a> <span>/</span> <a href="/#events">Arenas</a> <span>/</span> <span>Workshops</span>
-            </p>
-            <span className="cat-badge">
-              <span className="cat-badge-dot" aria-hidden="true" />
-              Founder Readiness Track
-            </span>
-            <h1 id="cat-title">
-              <em>Workshops</em>
-            </h1>
-            <p className="cat-lead">
-              Five practical founder-readiness workshops covering product-market fit, business modeling, startup finance, intellectual property and legal foundations.
-            </p>
+      <section className="pft-hero" aria-labelledby="cat-title">
+        <div className="pft-hero-art" aria-hidden="true" />
+        <div className="pft-hero-shade" aria-hidden="true" />
+        <div className="pft-hero-content">
+          <p className="pft-eyebrow">FOUNDER READINESS TRACK</p>
+          <h1 id="cat-title">
+            <em>Workshops.</em>
+          </h1>
+          <p className="pft-hero-lead">
+            Five practical founder-readiness workshops covering product-market fit, business modeling, startup finance, intellectual property and legal foundations.
+          </p>
+          <div className="pft-prize">
+            <span className="pft-prize-label">WORKSHOP LINEUP</span>
+            <strong>5 Workshops</strong>
           </div>
-          <div className="cat-stats" aria-label="Workshops overview">
-            <div className="cat-stat">
-              <small>Lineup</small>
-              <strong className="gold">5 Workshops</strong>
-            </div>
-            <div className="cat-stat">
-              <small>Dates</small>
-              <strong>2027 TBA</strong>
-            </div>
-            <div className="cat-stat">
-              <small>Format</small>
-              <strong>Hands-on</strong>
-            </div>
-            <div className="cat-stat">
-              <small>Venue</small>
-              <strong>KEC Campus</strong>
-            </div>
+          <div className="pft-hero-actions">
+            <a className="pft-gold-btn" href="#events-heading">
+              Explore 5 Workshops ↓
+            </a>
+            <Link className="pft-outline-btn" to="/schedule">
+              View schedule
+            </Link>
           </div>
         </div>
       </section>
+
+      <div className="pft-facts" aria-label="Workshops overview">
+        <div>
+          <small>Lineup</small>
+          <strong>5 Workshops</strong>
+        </div>
+        <div>
+          <small>Format</small>
+          <strong>Hands-on</strong>
+        </div>
+        <div>
+          <small>Dates</small>
+          <strong>2027 · TBA</strong>
+        </div>
+        <div>
+          <small>Venue</small>
+          <strong>KEC Campus</strong>
+        </div>
+      </div>
 
       <section className="cat-main" aria-labelledby="events-heading">
         <div className="cat-section-head">

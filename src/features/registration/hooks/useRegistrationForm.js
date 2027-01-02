@@ -4,6 +4,10 @@ import { submitEventRegistration } from '../../../services/registration.service'
 import { validateRegistration } from '../validation/registrationSchema';
 
 export function useRegistrationForm(ev, selectedTheme) {
+  const minTeam = Math.max(1, ev.minTeam || 1);
+  const minExtra = Math.max(0, minTeam - 1);
+  const maxExtra = Math.max(minExtra, ev.maxTeam - 1);
+
   const [participationType, setParticipationType] = useState(null);
   const [step, setStep] = useState(1);
   const [teamName, setTeamName] = useState('');
@@ -15,13 +19,14 @@ export function useRegistrationForm(ev, selectedTheme) {
   const [leadYear, setLeadYear] = useState('1');
   const [leadMobile, setLeadMobile] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
-  const [members, setMembers] = useState([]);
+  const [members, setMembers] = useState(() =>
+    Array.from({ length: minExtra }, () => ({ name: '', roll: '', mobile: '', email: '' }))
+  );
   const [paymentFiles, setPaymentFiles] = useState([]);
   const [errors, setErrors] = useState({});
   const [successMessage, setSuccessMessage] = useState('');
 
   const qrRects = useMemo(() => buildQrRects(ev.id), [ev.id]);
-  const maxExtra = Math.max(0, ev.maxTeam - 1);
   const memberCount = 1 + members.length;
   const totalFee = calculateRegistrationFee(ev, memberCount);
   const isIntra = participationType === 'intra';
@@ -38,6 +43,7 @@ export function useRegistrationForm(ev, selectedTheme) {
   };
 
   const removeMember = (idx) => {
+    if (members.length <= minExtra) return;
     setMembers((prev) => prev.filter((_, i) => i !== idx));
   };
 
@@ -46,7 +52,7 @@ export function useRegistrationForm(ev, selectedTheme) {
   };
 
   const setTeamSize = (targetSize) => {
-    const clamped = Math.max(1, Math.min(ev.maxTeam, Number(targetSize) || 1));
+    const clamped = Math.max(minTeam, Math.min(ev.maxTeam, Number(targetSize) || minTeam));
     const desiredExtra = clamped - 1;
     setMembers((prev) => {
       if (prev.length === desiredExtra) return prev;
@@ -139,7 +145,7 @@ export function useRegistrationForm(ev, selectedTheme) {
     setLeadYear('1');
     setLeadMobile('');
     setLeadEmail('');
-    setMembers([]);
+    setMembers(Array.from({ length: minExtra }, () => ({ name: '', roll: '', mobile: '', email: '' })));
     setPaymentFiles([]);
     setErrors({});
     setSuccessMessage('');
@@ -175,6 +181,8 @@ export function useRegistrationForm(ev, selectedTheme) {
     setErrors,
     successMessage,
     qrRects,
+    minTeam,
+    minExtra,
     maxExtra,
     memberCount,
     totalFee,

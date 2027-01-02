@@ -286,3 +286,6 @@
 .nav .brand-logo:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(233,198,111,.22)}
 .nav .brand-logo img{height:38px;width:auto;display:block;object-fit:contain}
 @media(max-width:720px){.nav .brand-logo{padding:5px 9px;border-radius:8px}.nav .brand-logo img{height:28px}.nav .nav-glass{gap:6px;padding:4px}.nav .nav-glass .nav-glass-link{padding:7px 11px;font-size:11px;letter-spacing:.05em}.nav .nav-glass .nav-glass-link:first-child{display:inline-flex}}
+
+/* Static Trophy Fallback when WebGL is unavailable */
+.pitch-trophy-fallback{width:min(320px,72%);height:auto;max-height:100%;object-fit:contain;border-radius:14px;filter:drop-shadow(0 20px 44px rgba(0,0,0,.85));pointer-events:none;user-select:none}

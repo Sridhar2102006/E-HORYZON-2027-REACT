@@ -84,8 +84,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -109,11 +109,12 @@ export const EHORYZON_EVENTS = {
     date: 'Full Day · 2027 Date TBA',
     venue: 'Designated Event Hall / Computer Laboratory',
     fee: 100,
+    minTeam: 2,
     maxTeam: 3,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 2 to 3 members per team; team participation only (Intra-College).',
@@ -142,8 +143,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -170,8 +171,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 1 to 3 members per team.',
@@ -200,8 +201,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 2 to 3 members per franchise.',
@@ -228,8 +229,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -256,8 +257,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 2,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 1 to 2 members per team.',
@@ -284,8 +285,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Team size: 1 to 3 members per team.',
@@ -314,8 +315,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 3,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Participation & Team Size: Intra-college (KEC) only — individual or teams of 1 to 3 members.',
@@ -381,8 +382,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -409,8 +410,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -437,8 +438,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -465,8 +466,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -493,8 +494,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 1,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Individual workshop seat registration.',
@@ -524,8 +525,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 15,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Participation type: Intra-college participation — exclusively for KEC students.',
@@ -555,8 +556,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 4,
     intraOnly: true,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Intra-College Only: Exclusively open to Kongu Engineering College students (@kongu.edu).',
@@ -585,8 +586,8 @@ export const EHORYZON_EVENTS = {
     maxTeam: 4,
     intraOnly: false,
     coordinators: [
-      { name: 'Coordinator 1', phone: 'Contact TBA' },
-      { name: 'Coordinator 2', phone: 'Contact TBA' }
+      { name: 'Coordinator 1', phone: 'Contact to be announced' },
+      { name: 'Coordinator 2', phone: 'Contact to be announced' }
     ],
     guidelines: [
       'Themes: Mobility & Industry 4.0, Clean & Green Tech, AI & Deeptech, Agritech & Healthcare, Open Innovation.',

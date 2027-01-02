@@ -74,7 +74,7 @@ export function BentoCarousel({ items, carouselClass = '', ariaLabel, onDetails 
                 key={item.id}
                 className={`bento-card ${item.cardClass || ''}`.trim()}
                 data-active={isActive ? 'true' : 'false'}
-                aria-hidden={abs > 2 ? 'true' : 'false'}
+                aria-hidden={!isActive ? 'true' : undefined}
                 style={{
                   '--offset': String(offset),
                   '--abs': String(abs),
@@ -144,12 +144,13 @@ export function BentoCarousel({ items, carouselClass = '', ariaLabel, onDetails 
                     </span>
                   </div>
                   <div className="bento-actions" onPointerDown={(e) => e.stopPropagation()}>
-                    <Link className="bento-btn bento-btn-primary" to={item.route}>
+                    <Link className="bento-btn bento-btn-primary" to={item.route} tabIndex={isActive ? 0 : -1}>
                       Register →
                     </Link>
                     <button
                       type="button"
                       className="bento-btn bento-btn-secondary"
+                      tabIndex={isActive ? 0 : -1}
                       onClick={(e) => {
                         e.stopPropagation();
                         onDetails?.(item);

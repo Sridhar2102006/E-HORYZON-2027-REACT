@@ -130,7 +130,7 @@ export function ThiraiTriviaPage() {
           </div>
           <div className="cat-stat">
             <small>Entry Fee</small>
-            <strong>₹100 · Max 4 / Team</strong>
+            <strong>₹100 / member · Max 4 / Team</strong>
           </div>
           <div className="cat-stat">
             <small>Venue &amp; Dates</small>
@@ -265,7 +265,7 @@ export function ThiraiTriviaPage() {
                 <p id="active-movie-director">Film by {activeMovie.director}</p>
               </div>
               <Link className="cat-btn-primary" to="/thirai-trivia/register">
-                Book Your Ticket →
+                Register Entry →
               </Link>
             </div>
           </div>

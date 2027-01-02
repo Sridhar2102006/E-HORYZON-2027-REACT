@@ -1,13 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ParticleBackground } from '../../shared/animations/ParticleBackground';
-import { PitchTrophy3D } from '../../shared/animations/PitchTrophy3D';
+import { ErrorBoundary } from '../../shared/components/ErrorBoundary';
 import { DetailsDialog } from '../../shared/components/DetailsDialog';
 import { Footer } from '../../shared/components/Footer';
 import { OdModal } from './components/OdModal';
 import { useDocumentTitle } from '../../shared/hooks/useDocumentTitle';
 import { useScrollReveal } from '../../shared/hooks/useScrollReveal';
 import './home.css';
+
+const PitchTrophy3D = lazy(() =>
+  import('../../shared/animations/PitchTrophy3D').then((m) => ({ default: m.PitchTrophy3D }))
+);
+
+const TROPHY_FALLBACK = (
+  <img
+    src="/assets/pitch-trophy.jpg"
+    alt="Pitch For Tomorrow Gold Championship Trophy"
+    className="pitch-trophy-fallback"
+    loading="lazy"
+  />
+);
 
 const DETAILS_MAP = {
   register: [
@@ -333,13 +346,15 @@ export function HomePage() {
       <section ref={heroRef} className="hero" id="home" aria-labelledby="event-title">
         <canvas ref={lightCanvasRef} id="lightscene" aria-hidden="true" />
         <canvas ref={sceneCanvasRef} id="scene" aria-hidden="true" />
-        <ParticleBackground
-          heroRef={heroRef}
-          introRef={introRef}
-          lightCanvasRef={lightCanvasRef}
-          sceneCanvasRef={sceneCanvasRef}
-          paused={paused}
-        />
+        <ErrorBoundary fallback={null}>
+          <ParticleBackground
+            heroRef={heroRef}
+            introRef={introRef}
+            lightCanvasRef={lightCanvasRef}
+            sceneCanvasRef={sceneCanvasRef}
+            paused={paused}
+          />
+        </ErrorBoundary>
         <div className="atmosphere" />
         <div className="vignette" />
         <header className="nav">
@@ -475,7 +490,11 @@ export function HomePage() {
               PITCH FOR TOMORROW
             </div>
             <div className="pitch-trophy-stage" aria-hidden="true">
-              <PitchTrophy3D />
+              <ErrorBoundary fallback={TROPHY_FALLBACK}>
+                <Suspense fallback={TROPHY_FALLBACK}>
+                  <PitchTrophy3D />
+                </Suspense>
+              </ErrorBoundary>
             </div>
             <canvas ref={pitchParticlesRef} id="pitch-particles" className="pitch-particles" aria-hidden="true" />
             <Link className="pitch-trophy-cta" to="/flagship/pitch-for-tomorrow">

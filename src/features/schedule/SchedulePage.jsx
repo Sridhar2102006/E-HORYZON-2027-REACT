@@ -104,13 +104,14 @@ export function SchedulePage() {
           <div className="sch-controls">
             <div className="sch-pills" role="group" aria-label="Filter by arena">
               {[
-                ['all', 'All', 18],
-                ['flagship', 'Pitch For Tomorrow', 1],
-                ['fabex', 'FabEX', 6],
-                ['technopreneur', 'Technopreneur', 4],
-                ['talentia', 'Talentia', 5],
-                ['thirai', 'Thirai Trivia', 1],
-                ['bazaar', 'Udyami Bazzar', 1]
+                ['all', 'All', ITEMS.length],
+                ['flagship', 'Pitch For Tomorrow', ITEMS.filter((x) => x.group === 'flagship').length],
+                ['fabex', 'FabEX', ITEMS.filter((x) => x.group === 'fabex').length],
+                ['technopreneur', 'Technopreneur', ITEMS.filter((x) => x.group === 'technopreneur').length],
+                ['talentia', 'Talentia', ITEMS.filter((x) => x.group === 'talentia').length],
+                ['workshops', 'Workshops', ITEMS.filter((x) => x.group === 'workshops').length],
+                ['thirai', 'Thirai Trivia', ITEMS.filter((x) => x.group === 'thirai').length],
+                ['bazaar', 'Udyami Bazzar', ITEMS.filter((x) => x.group === 'bazaar').length]
               ].map(([cat, label, count]) => (
                 <button
                   key={cat}

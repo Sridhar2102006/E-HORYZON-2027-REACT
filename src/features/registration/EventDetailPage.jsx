@@ -25,6 +25,7 @@ const TALENTIA_SEGMENTS = [
 ];
 
 const GLYPHS = ['✦', '✳', '◇', '✚', '✧'];
+const RULE_FALLBACK_LABELS = ['Team format', 'Eligibility', 'Requirements', 'Competition format', 'Evaluation'];
 
 export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false }) {
   const ev = EHORYZON_EVENTS[eventId] || EHORYZON_EVENTS['mech-arena'];
@@ -61,7 +62,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
         const parts = g.split(/:\s*/);
         return parts.length > 1
           ? [parts[0], parts.slice(1).join(': '), GLYPHS[i % GLYPHS.length]]
-          : [`Highlight 0${i + 1}`, g, GLYPHS[i % GLYPHS.length]];
+          : [RULE_FALLBACK_LABELS[i % RULE_FALLBACK_LABELS.length], g, GLYPHS[i % GLYPHS.length]];
       });
 
   return (
@@ -130,7 +131,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
                 </div>
                 <div className="pft-hero-actions">
                   <a className="pft-gold-btn" href="#reg-heading">
-                    Explore registration
+                    Register now
                   </a>
                   <button
                     type="button"
@@ -236,11 +237,11 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
                     </>
                   ) : isWorkshop ? (
                     <>
-                      Session <em>highlights.</em>
+                      Workshop <em>guidelines.</em>
                     </>
                   ) : (
                     <>
-                      Key <em>highlights.</em>
+                      Event <em>guidelines.</em>
                     </>
                   )}
                 </h2>
