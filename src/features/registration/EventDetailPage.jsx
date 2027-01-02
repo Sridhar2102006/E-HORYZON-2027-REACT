@@ -158,7 +158,7 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
           </>
         )}
 
-        <div className="ev-wrap">
+        <div className="ev-wrap ev-wrap-split">
           <section className="ev-overview" aria-labelledby="ev-title">
             <div className="ev-head">
               <div>
@@ -184,64 +184,99 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
               </button>
             </div>
 
+            <section className="ev-editorial-section" aria-labelledby="contact-heading">
+              <h2 className="ev-editorial-heading" id="contact-heading">
+                Event <em>coordinators.</em>
+              </h2>
+              <div className="ev-contact-grid" id="ev-coords">
+                {ev.coordinators.map((c, idx) => (
+                  <div key={idx} className="ev-coord">
+                    <div className="ev-coord-left">
+                      <div className="ev-coord-avatar">
+                        <div className="ev-coord-avatar-inner">
+                          {c.photo ? <img src={c.photo} alt={c.name} /> : getInitials(c.name)}
+                        </div>
+                      </div>
+                      <div className="ev-coord-info">
+                        <span className="ev-coord-role">Coordinator {idx + 1}</span>
+                        <strong className="ev-coord-name">{c.name}</strong>
+                        <span className="ev-coord-phone">{c.phone}</span>
+                      </div>
+                    </div>
+                    <span className="ev-coord-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z" />
+                      </svg>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {isEditorial && (
+              <section className="ev-editorial-section" id="pft-themes-wrap" aria-labelledby="pft-theme-heading">
+                <h2 className="ev-editorial-heading" id="pft-theme-heading">
+                  {isDedicatedPft ? (
+                    <>
+                      Choose your <em>arena.</em>
+                    </>
+                  ) : isWorkshop ? (
+                    <>
+                      Session <em>highlights.</em>
+                    </>
+                  ) : (
+                    <>
+                      Key <em>highlights.</em>
+                    </>
+                  )}
+                </h2>
+
+                {isDedicatedPft ? (
+                  <div className="pft-themes" role="group" aria-label="Innovation themes">
+                    {highlightItems.map(([title, desc, glyph]) => {
+                      const isSelected = selectedTheme === title;
+                      return (
+                        <button
+                          key={title}
+                          type="button"
+                          className={`pft-theme${isSelected ? ' is-selected' : ''}`}
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedTheme((prev) => (prev === title ? '' : title))}
+                        >
+                          <span className="pft-theme-visual" aria-hidden="true">
+                            {glyph}
+                          </span>
+                          <span>
+                            <strong>{title}</strong>
+                            <small>{desc}</small>
+                          </span>
+                          <span className="pft-select-mark">{isSelected ? 'Selected' : 'Select'}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <dl className="ev-rules">
+                    {highlightItems.map(([title, desc]) => (
+                      <div key={title} className="ev-rule">
+                        <dt>
+                          <strong>{title}</strong>
+                        </dt>
+                        <dd>
+                          <p>{desc}</p>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </section>
+            )}
+
             <div className="ev-desc" id="ev-desc">
               {ev.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
-
-            {isEditorial && (
-              <section className="pft-themes-wrap" id="pft-themes-wrap" aria-labelledby="pft-theme-heading">
-                <div className="pft-section-head">
-                  <p className="pft-eyebrow">
-                    {isDedicatedPft ? 'The challenge' : isWorkshop ? 'The workshop' : 'The challenge'}
-                  </p>
-                  <h2 id="pft-theme-heading">
-                    {isDedicatedPft ? (
-                      <>
-                        Choose your <em>arena.</em>
-                      </>
-                    ) : isWorkshop ? (
-                      <>
-                        Session <em>highlights.</em>
-                      </>
-                    ) : (
-                      <>
-                        Key <em>highlights.</em>
-                      </>
-                    )}
-                  </h2>
-                  <p>
-                    {isDedicatedPft
-                      ? 'Compete across five innovation themes, from advanced engineering to open innovation.'
-                      : 'Key format details, eligibility and guidelines for participants.'}
-                  </p>
-                </div>
-                <div className="pft-themes" role="group" aria-label={isDedicatedPft ? 'Innovation themes' : 'Event highlights'}>
-                  {highlightItems.map(([title, desc, glyph]) => {
-                    const isSelected = selectedTheme === title;
-                    return (
-                      <button
-                        key={title}
-                        type="button"
-                        className={`pft-theme${isSelected ? ' is-selected' : ''}`}
-                        aria-pressed={isSelected}
-                        onClick={() => setSelectedTheme((prev) => (prev === title ? '' : title))}
-                      >
-                        <span className="pft-theme-visual" aria-hidden="true">
-                          {glyph}
-                        </span>
-                        <span>
-                          <strong>{title}</strong>
-                          <small>{desc}</small>
-                        </span>
-                        <span className="pft-select-mark">{isSelected ? 'Selected' : 'Select'}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
 
             <div className="ev-chips" id="ev-chips">
               <span className="ev-chip">
@@ -275,52 +310,16 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
               </span>
             </div>
 
-            <div className="ev-contact-grid" id="ev-coords">
-              {ev.coordinators.map((c, idx) => (
-                <div key={idx} className="ev-coord">
-                  <div className="ev-coord-left">
-                    <div className="ev-coord-avatar">
-                      <div className="ev-coord-avatar-inner">
-                        {c.photo ? <img src={c.photo} alt={c.name} /> : getInitials(c.name)}
-                      </div>
-                    </div>
-                    <div className="ev-coord-info">
-                      <span className="ev-coord-role">Event Coordinator {idx + 1}</span>
-                      <strong className="ev-coord-name">{c.name}</strong>
-                      <span className="ev-coord-phone">{c.phone}</span>
-                    </div>
-                  </div>
-                  <span className="ev-coord-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z" />
-                    </svg>
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="ev-whatsapp-row">
-              <p className="ev-whatsapp-note">
-                Have questions or looking for team updates? Join the official event channel.
-              </p>
-              <button
-                type="button"
-                className="ev-whatsapp-btn"
-                id="ev-whatsapp-btn"
-                onClick={() =>
-                  setInfoModal({
-                    label: 'Community Channel',
-                    title: 'WhatsApp Group Preview',
-                    copy: `The official WhatsApp invite link for ${ev.title} will be activated once 2027 registrations open.`,
-                    status: 'You can reach the event coordinators above for early queries.'
-                  })
-                }
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z" />
-                </svg>
-                Join WhatsApp Group
-              </button>
+            <div className="ev-whatsapp-row ev-whatsapp-locked">
+              <div className="ev-whatsapp-lock-copy">
+                <span className="reg-lock-icon" aria-hidden="true" />
+                <p className="ev-whatsapp-note">
+                  Official WhatsApp group access unlocks only after registration &amp; payment confirmation.
+                </p>
+              </div>
+              <a className="ev-whatsapp-unlock-link" href="#registration">
+                Register to unlock ↓
+              </a>
             </div>
           </section>
 
@@ -333,6 +332,14 @@ export function EventDetailPage({ eventId = 'mech-arena', isDedicatedPft = false
                 title: `UPI Payment · ₹${amount}`,
                 copy: `In the live 2027 portal, tapping Pay using UPI App will launch PhonePe, Paytm, BHIM or GPay with the official IEF@KEC UPI handle for ₹${amount}.`,
                 status: 'No live transactions are processed in this preview.'
+              })
+            }
+            onWhatsappPreview={(eventItem) =>
+              setInfoModal({
+                label: 'Unlocked Community Channel',
+                title: `${eventItem.title} · WhatsApp Group`,
+                copy: `Your registration is recorded. In production, the verified server-owned invite link for ${eventItem.title} opens directly from here.`,
+                status: 'You can also reach the event coordinators listed above for queries.'
               })
             }
           />

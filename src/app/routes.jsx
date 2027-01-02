@@ -34,8 +34,8 @@ const ElectricalOdysseyPage = lazy(() =>
     default: m.ElectricalOdysseyPage
   }))
 );
-const GameAThonPage = lazy(() =>
-  import('../features/fabex/events/game-a-thon/GameAThonPage').then((m) => ({ default: m.GameAThonPage }))
+const PromptWarPage = lazy(() =>
+  import('../features/fabex/events/prompt-war/PromptWarPage').then((m) => ({ default: m.PromptWarPage }))
 );
 const WebifyPage = lazy(() =>
   import('../features/fabex/events/webify/WebifyPage').then((m) => ({ default: m.WebifyPage }))
@@ -108,7 +108,7 @@ export const routes = [
   { path: '/fabex', element: <FabEXPage /> },
   { path: '/fabex/mech-arena', element: <MechArenaPage /> },
   { path: '/fabex/electrical-odyssey', element: <ElectricalOdysseyPage /> },
-  { path: '/fabex/game-a-thon', element: <GameAThonPage /> },
+  { path: '/fabex/prompt-war', element: <PromptWarPage /> },
   { path: '/fabex/webify', element: <WebifyPage /> },
   { path: '/fabex/buildscape', element: <BuildscapePage /> },
   { path: '/fabex/master-chef-mania', element: <MasterChefManiaPage /> },

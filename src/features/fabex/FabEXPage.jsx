@@ -35,16 +35,16 @@ const FABEX_ITEMS = [
     detailCopy: 'Electrical Odyssey puts teams through circuit analysis, sustainable energy concepts and hands-on electrical challenges. Final round structure and safety guidelines will follow the 2027 announcement.'
   },
   {
-    id: 'game-a-thon',
+    id: 'prompt-war',
     num: '03',
-    cat: 'Game Dev',
+    cat: 'AI Prompting · ₹10K Pool',
     cardClass: 'bento-game',
-    art: '/assets/fabex-game.svg',
-    title: 'Game-a-thon',
-    desc: 'Design, build and demo playable game concepts under time pressure with creativity, mechanics and polish.',
-    route: '/fabex/game-a-thon',
+    art: '/assets/fabex-prompt-war.svg',
+    title: 'PROMPT WAR',
+    desc: 'AI Prompt Engineering Competition — Image Replication & One-Prompt UI/UX Challenge. Prize pool ₹10,000 (Intra-College).',
+    route: '/fabex/prompt-war',
     detailLabel: 'FabEX · Technical Event 03',
-    detailCopy: 'Game-a-thon challenges developers, artists and storytellers to turn a creative prompt into a working interactive game prototype. Official engines, rules and submission timelines are TBA.'
+    detailCopy: 'PROMPT WAR (AI Prompt Engineering Competition) is a full-day Intra-College team event (2–3 members, ₹100/participant, ₹10,000 prize pool) featuring Round 1: Image Replication Challenge (10 mins) and Round 2: One-Prompt UI/UX Challenge (20 mins).'
   },
   {
     id: 'webify',

@@ -94,32 +94,34 @@ export const EHORYZON_EVENTS = {
       'Judging criteria: circuit correctness, optimization and troubleshooting speed.'
     ]
   },
-  'game-a-thon': {
-    id: 'game-a-thon',
+  'prompt-war': {
+    id: 'prompt-war',
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'Game-a-thon',
-    tagline: 'Rapid game design, mechanics prototyping and playable showcase.',
+    title: 'PROMPT WAR',
+    tagline: 'AI Prompt Engineering Competition — Image Replication & One-Prompt UI/UX Challenge.',
     paragraphs: [
-      'Game-a-thon challenges developers, designers and storytellers to turn a surprise theme into a playable interactive game prototype.',
-      'Balance core gameplay loops, visual polish, audio feedback and intuitive controls within a focused sprint window.',
-      'Demo your build live before the judging panel to prove playability and creative flair.'
+      'A technical competition assessing creativity, prompt engineering, visual observation and problem-solving through AI-assisted image generation and user interface design.',
+      'Round 1 – Image Replication Challenge (10 minutes): Two AI-generated reference images are displayed simultaneously. Recreate both using up to 5 prompts per image (10 per team) with free-tier AI tools and a maximum of 2 accounts per team.',
+      'Round 2 – One-Prompt UI/UX Challenge (20 minutes): Shortlisted teams generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool (no working app or backend required).'
     ],
-    date: '2027 Date TBA',
-    venue: 'KEC Campus · Venue TBA',
+    date: 'Full Day · 2027 Date TBA',
+    venue: 'Designated Event Hall / Computer Laboratory',
     fee: 100,
     maxTeam: 3,
-    intraOnly: false,
+    intraOnly: true,
     coordinators: [
       { name: 'Coordinator 1', phone: 'Contact TBA' },
       { name: 'Coordinator 2', phone: 'Contact TBA' }
     ],
     guidelines: [
-      'Team size: 1 to 3 members per team.',
-      'Participants should bring their own laptops with their preferred game engine installed.',
-      'All core gameplay logic must be built during the competition window.',
-      'Judging criteria: gameplay fun factor, theme alignment, art/UX and technical polish.'
+      'Team size: 2 to 3 members per team; team participation only (Intra-College).',
+      'Registration fee: ₹100 per participant · Prize Pool: ₹10,000 (First: ₹5,000; Second: ₹3,000; Third: ₹2,000).',
+      'Round 1 (10 mins): Recreate 2 AI-generated reference images using up to 5 prompts per image (10 per team) on free-tier AI tools (max 2 accounts/team).',
+      'Round 2 (20 mins): Generate a UI/UX design from an on-the-spot problem statement using a single prompt in a free-tier AI tool.',
+      'Write prompts during the event; direct reference-image uploads are prohibited. Retain prompt and generation histories.',
+      'No follow-up prompts, regeneration or manual editing in Round 2. Paid features or excess prompts result in disqualification. Jury decisions are final.'
     ]
   },
   'webify': {
@@ -566,7 +568,7 @@ export const EHORYZON_EVENTS = {
 export const EVENT_ART = {
   'mech-arena': '/assets/mech-arena-hero.webp',
   'electrical-odyssey': '/assets/electrical-odyssey-hero.webp',
-  'game-a-thon': '/assets/game-a-thon-hero.webp',
+  'prompt-war': '/assets/prompt-war-hero.webp',
   'webify': '/assets/webify-hero.webp',
   'buildscape': '/assets/buildscape-hero.webp',
   'master-chef-mania': '/assets/master-chef-mania-hero.webp',
@@ -605,7 +607,7 @@ export const EVENT_ROUTE_MAP = {
   'pitch-for-tomorrow': '/flagship/pitch-for-tomorrow',
   'mech-arena': '/fabex/mech-arena',
   'electrical-odyssey': '/fabex/electrical-odyssey',
-  'game-a-thon': '/fabex/game-a-thon',
+  'prompt-war': '/fabex/prompt-war',
   'webify': '/fabex/webify',
   'buildscape': '/fabex/buildscape',
   'master-chef-mania': '/fabex/master-chef-mania',
