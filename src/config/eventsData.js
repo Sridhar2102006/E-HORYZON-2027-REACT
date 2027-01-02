@@ -126,10 +126,10 @@ export const EHORYZON_EVENTS = {
     category: 'FabEX · Technical',
     backUrl: '/fabex',
     backLabel: 'FabEX',
-    title: 'Webify',
+    title: 'webKraft',
     tagline: 'Website Development World — Modern UI/UX craft and responsive web engineering.',
     paragraphs: [
-      'Webify challenges front-end builders and UI/UX designers to transform a live problem brief into a responsive, production-grade web experience.',
+      'webKraft challenges front-end builders and UI/UX designers to transform a live problem brief into a responsive, production-grade web experience.',
       'Combine clean semantic markup, modern visual hierarchy, accessibility and smooth interactivity under realistic sprint constraints.',
       'Stand out with thoughtful user flows, crisp typography and bug-free execution across desktop and mobile viewports.'
     ],

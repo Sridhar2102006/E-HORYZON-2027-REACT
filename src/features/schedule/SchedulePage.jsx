@@ -136,7 +136,7 @@ export function SchedulePage() {
                   id="sch-search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search Mech Arena, B-Plan, Webify…"
+                  placeholder="Search Mech Arena, B-Plan, webKraft…"
                   aria-label="Search events"
                 />
               </label>

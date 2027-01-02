@@ -113,6 +113,7 @@ export const routes = [
   { path: '/fabex/electrical-odyssey', element: <ElectricalOdysseyPage /> },
   { path: '/fabex/prompt-war', element: <PromptWarPage /> },
   { path: '/fabex/webify', element: <WebifyPage /> },
+  { path: '/fabex/webkraft', element: <WebifyPage /> },
   { path: '/fabex/buildscape', element: <BuildscapePage /> },
   { path: '/fabex/master-chef-mania', element: <MasterChefManiaPage /> },
 

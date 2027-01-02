@@ -52,11 +52,11 @@ const FABEX_ITEMS = [
     cat: 'Web Dev',
     cardClass: 'bento-webify',
     art: '/assets/fabex-webify.svg',
-    title: 'Webify',
+    title: 'webKraft',
     desc: 'A website development world where front-end craft, UI/UX design and responsive engineering meet real-world briefs.',
     route: '/fabex/webify',
     detailLabel: 'FabEX · Technical Event 04',
-    detailCopy: 'Webify (Website Development World) rewards clean architecture, modern visual design, accessibility and fast functional execution on a web development challenge. Exact stacks and judging criteria for 2027 are TBA.'
+    detailCopy: 'webKraft (Website Development World) rewards clean architecture, modern visual design, accessibility and fast functional execution on a web development challenge. Exact stacks and judging criteria for 2027 are TBA.'
   },
   {
     id: 'buildscape',
